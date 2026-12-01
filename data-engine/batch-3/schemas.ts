@@ -69,6 +69,27 @@ const AppGuideSchema = StandardAppGuideProjectionSchema.extend({
   category: z.enum(["raid", "mega", "max", "shadow"]),
   categoryLabel: z.string().min(1),
   rating: z.number().int().min(1).max(5).nullable(),
+  shadowTraining: z.object({
+    frustration: z.object({
+      checkRequired: z.literal(true),
+      removalAvailability: z.literal("event_only_check_current"),
+      currentAvailability: z.literal("unverified"),
+      secondMoveIsNotReplacement: z.literal(true),
+    }),
+    limitedChargedMove: z.object({
+      targetMove: z.string().min(1).nullable(),
+      requiresFrustrationRemovedBeforeEvolution: z.boolean(),
+    }),
+    evolutionBranches: z.array(z.object({
+      target: z.string().min(1),
+      candyRequired: z.number().int().positive(),
+      itemRequired: z.string().min(1).nullable(),
+      role: z.string().min(1),
+      targetMoves: z.array(z.string().min(1)).min(1),
+      checkCpBeforeEvolution: z.boolean(),
+    })).min(1),
+    investmentSequence: z.array(z.string().min(1)).min(5),
+  }).optional(),
 });
 
 export const BatchThreeCandidateSchema = z.object({
@@ -77,7 +98,7 @@ export const BatchThreeCandidateSchema = z.object({
   generatedBy: z.object({
     provider: z.literal("codex"),
     model: z.string().min(1),
-    promptVersion: z.literal("pokemon-guide-coverage-batch-3-v1"),
+    promptVersion: z.literal("pokemon-guide-coverage-batch-3-v2"),
     generatedAt: DateTimeSchema,
     sourcePackageHash: Sha256Schema,
   }),
@@ -94,7 +115,7 @@ export const BatchThreeCandidateBundleSchema = z.object({
   runId: z.string().min(1),
   generatedAt: DateTimeSchema,
   sourceSnapshotHash: Sha256Schema,
-  promptVersion: z.literal("pokemon-guide-coverage-batch-3-v1"),
+  promptVersion: z.literal("pokemon-guide-coverage-batch-3-v2"),
   usage: z.null(),
   candidates: z.array(BatchThreeCandidateSchema).length(5),
 });

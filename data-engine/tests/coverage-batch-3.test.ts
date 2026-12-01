@@ -6,6 +6,8 @@ import test from "node:test";
 import { applyApprovedGuideOverlays } from "../../app/_data/approved-guide-adapter";
 import { BatchThreeCandidateBundleSchema, BatchThreeNormalizedDatasetSchema } from "../batch-3/schemas";
 import { BATCH_THREE_TARGETS, REMAINING_P2, validateBatchThree } from "../batch-3/validate";
+import { auditApprovedShadowGuides } from "../validation/approved-shadow-guide-audit";
+import { validateShadowGuideGuard } from "../validation/shadow-guide-guard";
 
 const root = process.cwd();
 async function json(file: string) { return JSON.parse(await readFile(path.join(root, file), "utf8")); }
@@ -42,16 +44,34 @@ test("Shadow candidates use evolution data but never expose ordinary power-up co
     assert.ok(pokemon.evolutionTargets.length >= 1);
   }
   assert.equal(normalized.pokemon.find((item) => item.id === "shadow-poliwhirl")!.evolutionTargets.length, 2);
+  const bundle = BatchThreeCandidateBundleSchema.parse(await json("data/candidates/pokemon-guide-coverage-batch-3.json"));
+  for (const candidate of bundle.candidates.filter((item) => item.pokemonId.startsWith("shadow-"))) {
+    const expectedBranches = normalized.pokemon.find((item) => item.id === candidate.pokemonId)!.evolutionTargets.length;
+    assert.deepEqual(validateShadowGuideGuard(candidate.guide, expectedBranches), []);
+    assert.equal(candidate.guide.shadowTraining?.frustration.removalAvailability, "event_only_check_current");
+    assert.equal(candidate.guide.shadowTraining?.frustration.secondMoveIsNotReplacement, true);
+  }
 });
 
 test("limited moves remain conditional and Mega/PvP guards stay explicit", async () => {
   const bundle = BatchThreeCandidateBundleSchema.parse(await json("data/candidates/pokemon-guide-coverage-batch-3.json"));
   const text = Object.fromEntries(bundle.candidates.map((item) => [item.pokemonId, JSON.stringify(item.guide)]));
   assert.match(text["shadow-larvitar"], /현재 대단한 기술머신노말 습득 가능 여부를 게임에서 확인/);
-  assert.match(text["shadow-prinplup"], /현재 이벤트 진화 또는 대단한 기술머신스페셜 습득 가능 여부를 확인/);
-  assert.match(text["shadow-poliwhirl"], /강챙이와 왕구리 중 목표를 선택/);
+  assert.match(text["shadow-larvitar"], /떨어뜨리기 습득 조건은 스페셜 기술인 화풀이 제거와 직접적인 관계가 없습니다/);
+  assert.match(text["shadow-prinplup"], /진화로 하이드로캐논을 얻으려면 지정 이벤트에서 화풀이를 미리 제거/);
+  assert.match(text["shadow-poliwhirl"], /왕의징표석 1개/);
+  assert.match(text["shadow-poliwhirl"], /왕구리로 진화해 냉동빔을 얻으려면 화풀이를 지정 이벤트에서 미리 제거/);
   assert.match(text["mega-houndoom"], /일시적인 메가 전투 CP가 아닙니다/);
   assert.match(text["alolan-marowak"], /최적 IV 순위는 생성하지 않았/);
+});
+
+test("common Shadow guard blocks missing structured instructions and audits approved guides separately", async () => {
+  const missing = validateShadowGuideGuard({ movesets: { raid: { chargedMove: { name: "하이드로캐논", tags: ["event_limited"] } } } }, 1);
+  assert.ok(missing.some((issue) => issue.code === "missing_shadow_training" && issue.critical));
+  const audit = await auditApprovedShadowGuides();
+  assert.deepEqual(audit.targets, ["shadow-cranidos", "shadow-tornadus-incarnate", "shadow-piloswine", "shadow-mudkip"]);
+  assert.ok(audit.remediationRequired.length >= 4);
+  assert.ok(audit.releaseBlockers.includes("shadow-mudkip"));
 });
 
 test("candidate flag controls Batch 3 visibility without changing the approved 21 guides", { concurrency: false }, async () => {

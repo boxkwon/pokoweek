@@ -4,9 +4,9 @@ import { chromium } from "playwright";
 const baseUrl = process.env.POKOWEEK_E2E_BASE_URL ?? "http://127.0.0.1:3103";
 const executablePath = process.env.POKOWEEK_CHROME_PATH ?? "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const targets = [
-  ["shadow-larvitar", "그림자 애버라스", "마기라스"],
+  ["shadow-larvitar", "그림자 애버라스", "화풀이"],
   ["shadow-prinplup", "그림자 팽태자", "하이드로캐논"],
-  ["shadow-poliwhirl", "그림자 슈륙챙이", "강챙이 또는 왕구리"],
+  ["shadow-poliwhirl", "그림자 슈륙챙이", "왕의징표석"],
   ["mega-houndoom", "메가헬가", "기본형 헬가"],
   ["alolan-marowak", "알로라 텅구리", "1,500"],
 ];

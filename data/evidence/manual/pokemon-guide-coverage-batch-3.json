@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-01T12:00:00+09:00",
+  "generatedAt": "2026-12-02T12:00:00+09:00",
   "records": [
     {
       "id": "official:shadow-raid-rules-batch3",
@@ -8,7 +8,7 @@
       "sourceType": "manual",
       "url": "https://pokemongo.com/news/shadow-raids",
       "publisher": "Pokémon GO",
-      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "reviewedAt": "2026-12-02T12:00:00+09:00",
       "sourceHash": "f67b4622135eb5b9851df6900a6baa70bb914fedef8195fd051941a66b48cc64",
       "reviewStatus": "reviewed",
       "rawCollected": false,
@@ -20,12 +20,63 @@
       ]
     },
     {
+      "id": "official:shadow-frustration-rules",
+      "sourceId": "pokemon-go-help-shadow-pokemon",
+      "sourceType": "manual",
+      "url": "https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2396-shadow-pokemon-purified-pokemon/?hl=eng",
+      "publisher": "Pokémon GO Help Center",
+      "reviewedAt": "2026-12-02T12:00:00+09:00",
+      "sourceHash": "59b26ca9bdfd6470f7a9fb7ee12261b1ee63c1e0362e93fcb929cec99bb9e127",
+      "reviewStatus": "reviewed",
+      "rawCollected": false,
+      "claim": "그림자 포켓몬의 화풀이는 지정 이벤트 기간에만 스페셜기술머신으로 제거할 수 있으며 현재 이벤트 여부는 별도로 확인해야 한다.",
+      "paths": [
+        "pokemon.shadow-larvitar.shadowTraining.frustration",
+        "pokemon.shadow-prinplup.shadowTraining.frustration",
+        "pokemon.shadow-poliwhirl.shadowTraining.frustration"
+      ]
+    },
+    {
+      "id": "official:shadow-community-day-move-rule",
+      "sourceId": "pokemon-go-help-shadow-community-day-moves",
+      "sourceType": "manual",
+      "url": "https://niantic.helpshift.com/hc/en/6-pokemon-go/faq/2714-can-shadow-pokemon-learn-community-day-moves-when-evolved/",
+      "publisher": "Pokémon GO Help Center",
+      "reviewedAt": "2026-12-02T12:00:00+09:00",
+      "sourceHash": "b4c29774a34395b58a0085ec2c75d53c17584578a137d7a809e5c2eee25667fd",
+      "reviewStatus": "reviewed",
+      "rawCollected": false,
+      "claim": "진화 한정 스페셜 기술을 진화로 얻으려는 그림자 포켓몬은 진화 전에 화풀이를 제거해야 한다. 기술 해방은 이를 대신하지 않는다.",
+      "paths": [
+        "pokemon.shadow-prinplup.shadowTraining.limitedChargedMove",
+        "pokemon.shadow-poliwhirl.shadowTraining.limitedChargedMove"
+      ]
+    },
+    {
+      "id": "pogoapi:pokemon-evolutions-batch3",
+      "sourceId": "pogoapi-pokemon-evolutions",
+      "sourceType": "api",
+      "url": "https://pogoapi.net/api/v1/pokemon_evolutions.json",
+      "publisher": "PoGo API",
+      "retrievedAt": "2026-12-02T12:00:00+09:00",
+      "reviewedAt": "2026-12-02T12:00:00+09:00",
+      "sourceHash": "2ae1757dd611ff7140fd62308cc3a8f0244004e6be68cc956e559c3250aab78d",
+      "reviewStatus": "reviewed",
+      "rawCollected": true,
+      "claim": "애버라스·팽태자·슈륙챙이의 진화 사탕과 왕구리 진화의 왕의징표석 요구량을 확인했다.",
+      "paths": [
+        "pokemon.shadow-larvitar.shadowTraining.evolutionBranches",
+        "pokemon.shadow-prinplup.shadowTraining.evolutionBranches",
+        "pokemon.shadow-poliwhirl.shadowTraining.evolutionBranches"
+      ]
+    },
+    {
       "id": "official:larvitar-smack-down",
       "sourceId": "community-day-classic-larvitar-2023",
       "sourceType": "manual",
       "url": "https://pokemongo.com/news/community-day-classic-Larvitar-january-2023?hl=en",
       "publisher": "Pokémon GO",
-      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "reviewedAt": "2026-12-02T12:00:00+09:00",
       "sourceHash": "e5f0dd8329c49e5768311831beb77a390a2bf81816fd7dfebf88e4841be7c71e",
       "reviewStatus": "reviewed",
       "rawCollected": false,
@@ -40,7 +91,7 @@
       "sourceType": "manual",
       "url": "https://pokemongo.com/es-MX/news/communitydayclassic-piplup-jan-2026",
       "publisher": "Pokémon GO",
-      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "reviewedAt": "2026-12-02T12:00:00+09:00",
       "sourceHash": "f6f78ecb76fcc7971171ff33a35cdb5eb59c4bd9848bdfc8d9adea33a244aa9d",
       "reviewStatus": "reviewed",
       "rawCollected": false,
@@ -55,7 +106,7 @@
       "sourceType": "manual",
       "url": "https://pokemongo.com/news/communityday-july-2023-poliwag",
       "publisher": "Pokémon GO",
-      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "reviewedAt": "2026-12-02T12:00:00+09:00",
       "sourceHash": "7e21836a39f9fc546057e9ca9b6ead42f5974bf48e80900dc355c370edd3d4a9",
       "reviewStatus": "reviewed",
       "rawCollected": false,
@@ -70,7 +121,7 @@
       "sourceType": "manual",
       "url": "https://pokemongo.com/en/news/mega-squads-2026",
       "publisher": "Pokémon GO",
-      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "reviewedAt": "2026-12-02T12:00:00+09:00",
       "sourceHash": "07cbe55c4a8202c074f4d98dcc8c0db9be69c2c97d03f667da82f6fc48d5b5ef",
       "reviewStatus": "reviewed",
       "rawCollected": false,
@@ -85,7 +136,7 @@
       "sourceType": "manual",
       "url": "https://pokemongo.com/news/alola-to-alola",
       "publisher": "Pokémon GO",
-      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "reviewedAt": "2026-12-02T12:00:00+09:00",
       "sourceHash": "0d6cd3c7835be07665c68448a901a75a36dbe373dabd6d020efe5d4cd8604b8f",
       "reviewStatus": "reviewed",
       "rawCollected": false,

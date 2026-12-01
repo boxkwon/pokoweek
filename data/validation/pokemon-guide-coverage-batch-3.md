@@ -4,33 +4,33 @@
 
 - 결론: 마기라스로 쓸 개체만 보관
 - 이유: 진화 전 강화보다 최종 진화·역할·기술 조건을 먼저 확정
-- 요약: 애버라스·데기라스 단계에서는 강화하지 말고 마기라스 진화 후 악 또는 바위 역할을 정하세요. 바위 역할의 떨어뜨리기는 과거 진화 한정 기술이므로 현재 습득 가능 여부를 먼저 확인합니다.
+- 요약: 좋은 그림자 애버라스를 보관하고 악·바위 역할과 목표 기술을 먼저 정하세요. 화풀이를 확인해 스페셜 기술을 바꿀 필요가 있다면 지정 이벤트의 제거 가능 여부를 확인한 뒤 진화합니다. 떨어뜨리기는 노말 기술이므로 화풀이 제거와 직접 연결하지 않습니다.
 - 강화: hold
 - 해방: low
 - XL: hold
-- Evidence: pogoapi:pokemon_stats:ca23e7947d97, pogoapi:pokemon_types:d2979fa632e6, pogoapi:current_pokemon_moves:8dff0aa9bb68, pogoapi:cp_multiplier:61c96ee36079, official:shadow-raid-rules-batch3, official:larvitar-smack-down
+- Evidence: pogoapi:pokemon_stats:ca23e7947d97, pogoapi:pokemon_types:d2979fa632e6, pogoapi:current_pokemon_moves:8dff0aa9bb68, pogoapi:cp_multiplier:61c96ee36079, official:shadow-raid-rules-batch3, official:shadow-frustration-rules, official:shadow-community-day-move-rule, pogoapi:pokemon-evolutions-batch3, official:larvitar-smack-down
 - 상태: pending / Editorial Ready
 
 ## 그림자 팽태자
 
-- 결론: 엠페르트 진화 전 기술 조건 확인
+- 결론: 엠페르트 진화 전 화풀이·기술 조건 확인
 - 이유: 진화 전 강화보다 최종 진화·역할·기술 조건을 먼저 확정
-- 요약: 팽태자 단계에서는 강화하지 말고 엠페르트 진화와 하이드로캐논 조건을 먼저 확인하세요. PvP는 리그 CP와 팀 구성이 정해진 개체만 조건부로 투자합니다.
+- 요약: 좋은 그림자 팽태자를 보관하고 화풀이 보유 여부부터 확인하세요. 하이드로캐논을 진화로 얻으려면 지정 이벤트에서 화풀이를 미리 제거하고 실제 기술 습득 기간을 확인한 뒤 엠페르트로 진화해야 합니다.
 - 강화: hold
 - 해방: conditional
 - XL: hold
-- Evidence: pogoapi:pokemon_stats:ca23e7947d97, pogoapi:pokemon_types:d2979fa632e6, pogoapi:current_pokemon_moves:8dff0aa9bb68, pogoapi:cp_multiplier:61c96ee36079, official:shadow-raid-rules-batch3, official:piplup-hydro-cannon-2026
+- Evidence: pogoapi:pokemon_stats:ca23e7947d97, pogoapi:pokemon_types:d2979fa632e6, pogoapi:current_pokemon_moves:8dff0aa9bb68, pogoapi:cp_multiplier:61c96ee36079, official:shadow-raid-rules-batch3, official:shadow-frustration-rules, official:shadow-community-day-move-rule, pogoapi:pokemon-evolutions-batch3, official:piplup-hydro-cannon-2026
 - 상태: pending / Editorial Ready
 
 ## 그림자 슈륙챙이
 
-- 결론: 진화 분기를 먼저 선택
+- 결론: 진화 분기·CP·화풀이를 먼저 확인
 - 이유: 진화 전 강화보다 최종 진화·역할·기술 조건을 먼저 확정
-- 요약: 슈륙챙이를 강화하기 전에 강챙이와 왕구리 중 목표를 선택하세요. 강챙이는 물·격투, 왕구리는 물 역할이며 한정 기술 조건과 PvP 리그 CP를 각각 다시 확인해야 합니다.
+- 요약: 강챙이는 슈륙챙이 사탕 100개, 왕구리는 사탕 100개와 왕의징표석 1개가 필요합니다. PvP 예상 CP를 진화 전에 확인하고, 왕구리의 한정 스페셜 기술을 목표로 할 때는 화풀이 제거와 습득 기간을 먼저 확인하세요.
 - 강화: hold
 - 해방: conditional
 - XL: hold
-- Evidence: pogoapi:pokemon_stats:ca23e7947d97, pogoapi:pokemon_types:d2979fa632e6, pogoapi:current_pokemon_moves:8dff0aa9bb68, pogoapi:cp_multiplier:61c96ee36079, official:shadow-raid-rules-batch3, official:poliwag-evolution-moves
+- Evidence: pogoapi:pokemon_stats:ca23e7947d97, pogoapi:pokemon_types:d2979fa632e6, pogoapi:current_pokemon_moves:8dff0aa9bb68, pogoapi:cp_multiplier:61c96ee36079, official:shadow-raid-rules-batch3, official:shadow-frustration-rules, official:shadow-community-day-move-rule, pogoapi:pokemon-evolutions-batch3, official:poliwag-evolution-moves
 - 상태: pending / Editorial Ready
 
 ## 메가헬가
@@ -59,4 +59,5 @@
 
 - Structural Complete: 5/5
 - Editorial Ready: 5/5
+- 기존 승인 Shadow 감사 출시 차단: shadow-mudkip
 - 승인·게시: 미실행

@@ -4,6 +4,8 @@ import { readJson } from "../lib/files";
 import { sha256 } from "../lib/hash";
 import { dataRoot } from "../lib/paths";
 import { EvidenceRegistrySchema } from "../schemas";
+import { auditApprovedShadowGuides } from "../validation/approved-shadow-guide-audit";
+import { validateShadowGuideGuard } from "../validation/shadow-guide-guard";
 import { BATCH_THREE_IDS } from "./prepare";
 import { BatchThreeCandidateBundleSchema, BatchThreeEvidenceSchema, BatchThreeNormalizedDatasetSchema, type BatchThreeCandidate, type BatchThreePokemonId } from "./schemas";
 
@@ -78,7 +80,7 @@ function countOriginalD(audit: string) {
 
 export async function validateBatchThree(root = dataRoot) {
   const paths = getBatchThreePaths(root);
-  const [normalizedRaw, candidatesRaw, evidenceRaw, registryRaw, approvedBytes, audit] = await Promise.all([readJson<unknown>(paths.normalized), readJson<unknown>(paths.candidates), readJson<unknown>(paths.evidence), readJson<unknown>(paths.registry), readFile(paths.approved), readFile(paths.audit, "utf8")]);
+  const [normalizedRaw, candidatesRaw, evidenceRaw, registryRaw, approvedBytes, audit, approvedShadowAudit] = await Promise.all([readJson<unknown>(paths.normalized), readJson<unknown>(paths.candidates), readJson<unknown>(paths.evidence), readJson<unknown>(paths.registry), readFile(paths.approved), readFile(paths.audit, "utf8"), auditApprovedShadowGuides(root)]);
   const normalized = BatchThreeNormalizedDatasetSchema.parse(normalizedRaw);
   const bundle = BatchThreeCandidateBundleSchema.parse(candidatesRaw);
   const evidence = BatchThreeEvidenceSchema.parse(evidenceRaw);
@@ -94,15 +96,20 @@ export async function validateBatchThree(root = dataRoot) {
   const packageHash = sha256(normalized);
   const knownEvidence = new Set([...registry.records, ...evidence.records].map((record) => record.id));
   const readiness = bundle.candidates.map((candidate) => {
+    const issueStart = issues.length;
     const pokemon = normalized.pokemon.find((item) => item.id === candidate.pokemonId);
     if (!pokemon) issues.push({ pokemonId: candidate.pokemonId, code: "missing_normalized", message: "정규화 데이터 누락", severity: "error" });
     else validateMoves(candidate, pokemon, issues);
     validateGuards(candidate, issues);
+    if (candidate.pokemonId.startsWith("shadow-") && pokemon) {
+      for (const issue of validateShadowGuideGuard(candidate.guide, pokemon.evolutionTargets.length)) issues.push({ pokemonId: candidate.pokemonId, code: issue.code, message: issue.message, severity: issue.severity });
+    }
     if (candidate.generatedBy.sourcePackageHash !== packageHash) issues.push({ pokemonId: candidate.pokemonId, code: "package_hash_mismatch", message: "입력 패키지 해시 불일치", severity: "error" });
     for (const evidenceId of candidate.evidenceIds) if (!knownEvidence.has(evidenceId)) issues.push({ pokemonId: candidate.pokemonId, code: "missing_evidence", message: evidenceId, severity: "error" });
     const blockers = editorialBlockers(candidate);
+    blockers.push(...issues.slice(issueStart).filter((issue) => issue.severity === "error").map((issue) => issue.code));
     return { pokemonId: candidate.pokemonId, structuralComplete: true, editorialReady: blockers.length === 0, blockers };
   });
-  const reportBase = { schemaVersion: 1, generatedAt: bundle.generatedAt, normalizedHash: packageHash, candidateHash: sha256(bundle), approvedOverlayHashBefore: sha256(approvedBytes), originalD, completedBeforeBatchThree, remainingBeforeBatchThree, remainingP2: [...REMAINING_P2], targets: [...BATCH_THREE_TARGETS], structuralComplete: issues.every((issue) => issue.severity !== "error"), editorialReadiness: readiness, issues, approvalPerformed: false, publicationPerformed: false };
+  const reportBase = { schemaVersion: 1, generatedAt: bundle.generatedAt, normalizedHash: packageHash, candidateHash: sha256(bundle), approvedOverlayHashBefore: sha256(approvedBytes), originalD, completedBeforeBatchThree, remainingBeforeBatchThree, remainingP2: [...REMAINING_P2], targets: [...BATCH_THREE_TARGETS], structuralComplete: issues.every((issue) => issue.severity !== "error"), editorialReadiness: readiness, issues, approvedShadowAudit, releaseBlockedByApprovedShadowAudit: approvedShadowAudit.releaseBlockers.length > 0, approvalPerformed: false, publicationPerformed: false };
   return { normalized, bundle, evidence, report: { ...reportBase, validationHash: sha256(reportBase) } };
 }
