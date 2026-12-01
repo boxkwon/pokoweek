@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01T12:00:00+09:00",
+  "normalizedHash": "a229b28be5ee7f98113972cee4b968ccc772e553f8667d42a43bc5ceb21cf9b5",
+  "candidateHash": "606c0cdea62e04083f066216d671a73303e1825b00a39ba91c53c7ccc80d6c32",
+  "approvedOverlayHashBefore": "d12581d560314069a849e671e5bcce95577d9e68b161c011789d720bae8e72f3",
+  "originalD": 30,
+  "completedBeforeBatchThree": 10,
+  "remainingBeforeBatchThree": 20,
+  "remainingP2": [
+    "alolan-marowak",
+    "golurk",
+    "mega-beedrill",
+    "mega-houndoom",
+    "mega-sableye",
+    "mega-manectric",
+    "shadow-larvitar",
+    "shadow-prinplup",
+    "shadow-poliwhirl",
+    "espeon-sun-scarf",
+    "umbreon-moon-scarf"
+  ],
+  "targets": [
+    "shadow-larvitar",
+    "shadow-prinplup",
+    "shadow-poliwhirl",
+    "mega-houndoom",
+    "alolan-marowak"
+  ],
+  "structuralComplete": true,
+  "editorialReadiness": [
+    {
+      "pokemonId": "shadow-larvitar",
+      "structuralComplete": true,
+      "editorialReady": true,
+      "blockers": []
+    },
+    {
+      "pokemonId": "shadow-prinplup",
+      "structuralComplete": true,
+      "editorialReady": true,
+      "blockers": []
+    },
+    {
+      "pokemonId": "shadow-poliwhirl",
+      "structuralComplete": true,
+      "editorialReady": true,
+      "blockers": []
+    },
+    {
+      "pokemonId": "mega-houndoom",
+      "structuralComplete": true,
+      "editorialReady": true,
+      "blockers": []
+    },
+    {
+      "pokemonId": "alolan-marowak",
+      "structuralComplete": true,
+      "editorialReady": true,
+      "blockers": []
+    }
+  ],
+  "issues": [],
+  "approvalPerformed": false,
+  "publicationPerformed": false,
+  "validationHash": "b5c7bc005b33a72ffe85004524316ac0969964ac0adce506e9b584eeabd3e0a0"
+}

@@ -25,6 +25,9 @@
     "data:batch2:prepare": "tsx data-engine/scripts/batch-2-prepare.ts",
     "data:batch2:validate": "tsx data-engine/scripts/batch-2-validate.ts",
     "data:batch2:preview": "tsx data-engine/scripts/batch-2-preview.ts",
+    "data:batch3:prepare": "tsx data-engine/scripts/batch-3-prepare.ts",
+    "data:batch3:validate": "tsx data-engine/scripts/batch-3-validate.ts",
+    "data:batch3:preview": "tsx data-engine/scripts/batch-3-preview.ts",
     "e2e:daily": "node data-engine/e2e/daily-schedule.mjs",
     "data:validate": "tsx data-engine/scripts/validate.ts",
     "data:test": "tsx --test data-engine/tests/*.test.ts"

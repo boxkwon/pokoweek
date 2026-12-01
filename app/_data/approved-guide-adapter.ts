@@ -4,6 +4,7 @@ import standardizationPreviewOverlays from "../../data/preview/pokemon-detail-st
 import coveragePreviewOverlays from "../../data/preview/pokemon-guide-coverage-overlays.json";
 import batchOnePreviewOverlays from "../../data/preview/pokemon-guide-coverage-batch-1-overlays.json";
 import batchTwoPreviewOverlays from "../../data/preview/pokemon-guide-coverage-batch-2-overlays.json";
+import batchThreePreviewOverlays from "../../data/preview/pokemon-guide-coverage-batch-3-overlays.json";
 
 type GuideRecord = { id: string } & Record<string, unknown>;
 
@@ -22,6 +23,7 @@ const standardizationPreviews = standardizationPreviewOverlays as unknown as rea
 const coveragePreviews = coveragePreviewOverlays as unknown as readonly ApprovedGuideOverlay[];
 const batchOnePreviews = batchOnePreviewOverlays as unknown as readonly ApprovedGuideOverlay[];
 const batchTwoPreviews = batchTwoPreviewOverlays as unknown as readonly ApprovedGuideOverlay[];
+const batchThreePreviews = batchThreePreviewOverlays as unknown as readonly ApprovedGuideOverlay[];
 
 function mergeGuide<T extends GuideRecord>(base: T, overlay: ApprovedGuideOverlay): T {
   return {
@@ -63,8 +65,8 @@ function appendStandaloneGuides<T extends GuideRecord>(guides: readonly T[], sel
 export function applyApprovedGuideOverlays<T extends GuideRecord>(guides: readonly T[]): T[] {
   const previewEnabled = process.env.NEXT_PUBLIC_ENABLE_CANDIDATE_GUIDES === "true"
     && process.env.VERCEL_ENV !== "production";
-  const activeOverlays = previewEnabled ? [...overlays, ...previews, ...standardizationPreviews, ...coveragePreviews, ...batchOnePreviews, ...batchTwoPreviews] : overlays;
+  const activeOverlays = previewEnabled ? [...overlays, ...previews, ...standardizationPreviews, ...coveragePreviews, ...batchOnePreviews, ...batchTwoPreviews, ...batchThreePreviews] : overlays;
   const merged = applyGuideOverlayRecords(guides, activeOverlays);
   const withPublishedStandalone = appendStandaloneGuides(merged, overlays);
-  return previewEnabled ? appendPreviewGuides(appendPreviewGuides(withPublishedStandalone, batchOnePreviews), batchTwoPreviews) : withPublishedStandalone;
+  return previewEnabled ? appendPreviewGuides(appendPreviewGuides(appendPreviewGuides(withPublishedStandalone, batchOnePreviews), batchTwoPreviews), batchThreePreviews) : withPublishedStandalone;
 }

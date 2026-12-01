@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01T12:00:00+09:00",
+  "records": [
+    {
+      "id": "official:shadow-raid-rules-batch3",
+      "sourceId": "pokemon-go-shadow-raids",
+      "sourceType": "manual",
+      "url": "https://pokemongo.com/news/shadow-raids",
+      "publisher": "Pokémon GO",
+      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "sourceHash": "f67b4622135eb5b9851df6900a6baa70bb914fedef8195fd051941a66b48cc64",
+      "reviewStatus": "reviewed",
+      "rawCollected": false,
+      "claim": "Shadow 개체의 유지·정화·투자를 일반형과 별도로 판단한다.",
+      "paths": [
+        "pokemon.shadow-larvitar",
+        "pokemon.shadow-prinplup",
+        "pokemon.shadow-poliwhirl"
+      ]
+    },
+    {
+      "id": "official:larvitar-smack-down",
+      "sourceId": "community-day-classic-larvitar-2023",
+      "sourceType": "manual",
+      "url": "https://pokemongo.com/news/community-day-classic-Larvitar-january-2023?hl=en",
+      "publisher": "Pokémon GO",
+      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "sourceHash": "e5f0dd8329c49e5768311831beb77a390a2bf81816fd7dfebf88e4841be7c71e",
+      "reviewStatus": "reviewed",
+      "rawCollected": false,
+      "claim": "과거 이벤트에서 데기라스를 진화해 떨어뜨리기 마기라스를 얻는 조건을 확인했다. 현재 Elite TM 가능 여부는 별도 확인한다.",
+      "paths": [
+        "pokemon.shadow-larvitar.evolutionMove"
+      ]
+    },
+    {
+      "id": "official:piplup-hydro-cannon-2026",
+      "sourceId": "community-day-classic-piplup-2026",
+      "sourceType": "manual",
+      "url": "https://pokemongo.com/es-MX/news/communitydayclassic-piplup-jan-2026",
+      "publisher": "Pokémon GO",
+      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "sourceHash": "f6f78ecb76fcc7971171ff33a35cdb5eb59c4bd9848bdfc8d9adea33a244aa9d",
+      "reviewStatus": "reviewed",
+      "rawCollected": false,
+      "claim": "2026 이벤트에서 팽태자를 진화해 하이드로캐논 엠페르트를 얻는 조건을 확인했다. 현재 Elite TM 가능 여부는 별도 확인한다.",
+      "paths": [
+        "pokemon.shadow-prinplup.evolutionMove"
+      ]
+    },
+    {
+      "id": "official:poliwag-evolution-moves",
+      "sourceId": "community-day-poliwag-2023",
+      "sourceType": "manual",
+      "url": "https://pokemongo.com/news/communityday-july-2023-poliwag",
+      "publisher": "Pokémon GO",
+      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "sourceHash": "7e21836a39f9fc546057e9ca9b6ead42f5974bf48e80900dc355c370edd3d4a9",
+      "reviewStatus": "reviewed",
+      "rawCollected": false,
+      "claim": "과거 이벤트의 강챙이 카운터와 왕구리 냉동빔 진화 조건을 확인했다. 현재 Elite TM 가능 여부는 별도 확인한다.",
+      "paths": [
+        "pokemon.shadow-poliwhirl.evolutionBranches"
+      ]
+    },
+    {
+      "id": "official:mega-houndoom-super-max",
+      "sourceId": "mega-squads-2026",
+      "sourceType": "manual",
+      "url": "https://pokemongo.com/en/news/mega-squads-2026",
+      "publisher": "Pokémon GO",
+      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "sourceHash": "07cbe55c4a8202c074f4d98dcc8c0db9be69c2c97d03f667da82f6fc48d5b5ef",
+      "reviewStatus": "reviewed",
+      "rawCollected": false,
+      "claim": "메가헬가의 Super Max 대상 및 메가 레벨과 메가 에너지 투자를 기본형 강화와 구분했다.",
+      "paths": [
+        "pokemon.mega-houndoom.mega"
+      ]
+    },
+    {
+      "id": "official:alolan-marowak-shadow-bone",
+      "sourceId": "alola-to-alola-2022",
+      "sourceType": "manual",
+      "url": "https://pokemongo.com/news/alola-to-alola",
+      "publisher": "Pokémon GO",
+      "reviewedAt": "2026-12-01T12:00:00+09:00",
+      "sourceHash": "0d6cd3c7835be07665c68448a901a75a36dbe373dabd6d020efe5d4cd8604b8f",
+      "reviewStatus": "reviewed",
+      "rawCollected": false,
+      "claim": "과거 이벤트에서 탕구리를 알로라 텅구리로 진화해 섀도본을 얻는 조건을 확인했다. 현재 Elite TM 가능 여부는 별도 확인한다.",
+      "paths": [
+        "pokemon.alolan-marowak.specialMove"
+      ]
+    }
+  ]
+}

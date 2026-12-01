@@ -1,0 +1,474 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-01T12:00:00+09:00",
+  "sourceSnapshot": "data/raw/pogoapi/2026-11-17T00-49-59-500Z",
+  "sourceSnapshotHash": "233d11ac47d395eb6354452e8780992f8eb0d4893b756d47e0e0c9f154183e70",
+  "pokemon": [
+    {
+      "id": "shadow-larvitar",
+      "dexNumber": 246,
+      "displayName": "그림자 애버라스",
+      "form": "shadow-larvitar",
+      "sourceForm": "Normal",
+      "types": [
+        "바위",
+        "땅"
+      ],
+      "baseStats": {
+        "attack": 115,
+        "defense": 93,
+        "stamina": 137
+      },
+      "moves": {
+        "fast": [
+          "물기",
+          "바위깨기"
+        ],
+        "charged": [
+          "밟기",
+          "깨물어부수기",
+          "원시의힘"
+        ],
+        "eliteFast": [],
+        "eliteCharged": []
+      },
+      "evolutionTargets": [
+        {
+          "name": "마기라스",
+          "dexNumber": 248,
+          "types": [
+            "바위",
+            "악"
+          ],
+          "baseStats": {
+            "attack": 251,
+            "defense": 207,
+            "stamina": 225
+          },
+          "moves": {
+            "fast": [
+              "물기",
+              "아이언테일"
+            ],
+            "charged": [
+              "불대문자",
+              "깨물어부수기",
+              "스톤에지",
+              "세차게휘두르기"
+            ],
+            "eliteFast": [
+              "떨어뜨리기"
+            ],
+            "eliteCharged": []
+          }
+        }
+      ],
+      "progressionTarget": "마기라스",
+      "progression": [
+        {
+          "level": 30,
+          "cp": 3287,
+          "cumulativeCost": null
+        },
+        {
+          "level": 35,
+          "cp": 3561,
+          "cumulativeCost": null
+        },
+        {
+          "level": 40,
+          "cp": 3834,
+          "cumulativeCost": null
+        },
+        {
+          "level": 50,
+          "cp": 4335,
+          "cumulativeCost": null
+        }
+      ],
+      "progressionBasis": "evolution_target_shadow",
+      "evidenceIds": [
+        "pogoapi:pokemon_stats:ca23e7947d97",
+        "pogoapi:pokemon_types:d2979fa632e6",
+        "pogoapi:current_pokemon_moves:8dff0aa9bb68",
+        "pogoapi:cp_multiplier:61c96ee36079"
+      ]
+    },
+    {
+      "id": "shadow-prinplup",
+      "dexNumber": 394,
+      "displayName": "그림자 팽태자",
+      "form": "shadow-prinplup",
+      "sourceForm": "Normal",
+      "types": [
+        "물"
+      ],
+      "baseStats": {
+        "attack": 150,
+        "defense": 139,
+        "stamina": 162
+      },
+      "moves": {
+        "fast": [
+          "거품",
+          "메탈클로"
+        ],
+        "charged": [
+          "거품광선",
+          "하이드로펌프",
+          "얼어붙은바람"
+        ],
+        "eliteFast": [],
+        "eliteCharged": []
+      },
+      "evolutionTargets": [
+        {
+          "name": "엠페르트",
+          "dexNumber": 395,
+          "types": [
+            "물",
+            "강철"
+          ],
+          "baseStats": {
+            "attack": 210,
+            "defense": 186,
+            "stamina": 197
+          },
+          "moves": {
+            "fast": [
+              "폭포오르기",
+              "메탈클로",
+              "강철날개",
+              "메탈사운드"
+            ],
+            "charged": [
+              "하이드로펌프",
+              "눈보라",
+              "러스터캐논",
+              "회전부리"
+            ],
+            "eliteFast": [],
+            "eliteCharged": [
+              "하이드로캐논"
+            ]
+          }
+        }
+      ],
+      "progressionTarget": "엠페르트",
+      "progression": [
+        {
+          "level": 30,
+          "cp": 2486,
+          "cumulativeCost": null
+        },
+        {
+          "level": 35,
+          "cp": 2693,
+          "cumulativeCost": null
+        },
+        {
+          "level": 40,
+          "cp": 2900,
+          "cumulativeCost": null
+        },
+        {
+          "level": 50,
+          "cp": 3279,
+          "cumulativeCost": null
+        }
+      ],
+      "progressionBasis": "evolution_target_shadow",
+      "evidenceIds": [
+        "pogoapi:pokemon_stats:ca23e7947d97",
+        "pogoapi:pokemon_types:d2979fa632e6",
+        "pogoapi:current_pokemon_moves:8dff0aa9bb68",
+        "pogoapi:cp_multiplier:61c96ee36079"
+      ]
+    },
+    {
+      "id": "shadow-poliwhirl",
+      "dexNumber": 61,
+      "displayName": "그림자 슈륙챙이",
+      "form": "shadow-poliwhirl",
+      "sourceForm": "Normal",
+      "types": [
+        "물"
+      ],
+      "baseStats": {
+        "attack": 130,
+        "defense": 123,
+        "stamina": 163
+      },
+      "moves": {
+        "fast": [
+          "거품",
+          "머드숏"
+        ],
+        "charged": [
+          "물의파동",
+          "진흙폭탄",
+          "거품광선"
+        ],
+        "eliteFast": [],
+        "eliteCharged": [
+          "열탕"
+        ]
+      },
+      "evolutionTargets": [
+        {
+          "name": "강챙이",
+          "dexNumber": 62,
+          "types": [
+            "물",
+            "격투"
+          ],
+          "baseStats": {
+            "attack": 182,
+            "defense": 184,
+            "stamina": 207
+          },
+          "moves": {
+            "fast": [
+              "거품",
+              "바위깨기",
+              "머드숏"
+            ],
+            "charged": [
+              "하이드로펌프",
+              "폭발펀치",
+              "냉동펀치",
+              "그로우펀치",
+              "열탕",
+              "얼어붙은바람"
+            ],
+            "eliteFast": [
+              "카운터"
+            ],
+            "eliteCharged": [
+              "지옥의바퀴"
+            ]
+          }
+        },
+        {
+          "name": "왕구리",
+          "dexNumber": 186,
+          "types": [
+            "물"
+          ],
+          "baseStats": {
+            "attack": 174,
+            "defense": 179,
+            "stamina": 207
+          },
+          "moves": {
+            "fast": [
+              "머드숏",
+              "거품"
+            ],
+            "charged": [
+              "하이드로펌프",
+              "눈보라",
+              "파도타기",
+              "웨더볼(물)",
+              "열탕"
+            ],
+            "eliteFast": [],
+            "eliteCharged": [
+              "지진",
+              "냉동빔"
+            ]
+          }
+        }
+      ],
+      "progressionTarget": "강챙이",
+      "progression": [
+        {
+          "level": 30,
+          "cp": 2216,
+          "cumulativeCost": null
+        },
+        {
+          "level": 35,
+          "cp": 2401,
+          "cumulativeCost": null
+        },
+        {
+          "level": 40,
+          "cp": 2586,
+          "cumulativeCost": null
+        },
+        {
+          "level": 50,
+          "cp": 2923,
+          "cumulativeCost": null
+        }
+      ],
+      "progressionBasis": "evolution_target_shadow",
+      "evidenceIds": [
+        "pogoapi:pokemon_stats:ca23e7947d97",
+        "pogoapi:pokemon_types:d2979fa632e6",
+        "pogoapi:current_pokemon_moves:8dff0aa9bb68",
+        "pogoapi:cp_multiplier:61c96ee36079"
+      ]
+    },
+    {
+      "id": "mega-houndoom",
+      "dexNumber": 229,
+      "displayName": "메가헬가",
+      "form": "mega-houndoom",
+      "sourceForm": "Normal",
+      "types": [
+        "악",
+        "불꽃"
+      ],
+      "baseStats": {
+        "attack": 224,
+        "defense": 144,
+        "stamina": 181
+      },
+      "moves": {
+        "fast": [
+          "바크아웃",
+          "불꽃엄니"
+        ],
+        "charged": [
+          "깨물어부수기",
+          "불대문자",
+          "속임수",
+          "화염방사"
+        ],
+        "eliteFast": [],
+        "eliteCharged": []
+      },
+      "evolutionTargets": [],
+      "progressionTarget": "헬가",
+      "progression": [
+        {
+          "level": 30,
+          "cp": 2258,
+          "cumulativeCost": {
+            "stardust": 75000,
+            "candy": 66,
+            "xlCandy": 0
+          }
+        },
+        {
+          "level": 35,
+          "cp": 2447,
+          "cumulativeCost": {
+            "stardust": 137000,
+            "candy": 130,
+            "xlCandy": 0
+          }
+        },
+        {
+          "level": 40,
+          "cp": 2635,
+          "cumulativeCost": {
+            "stardust": 225000,
+            "candy": 248,
+            "xlCandy": 0
+          }
+        },
+        {
+          "level": 50,
+          "cp": 2979,
+          "cumulativeCost": {
+            "stardust": 475000,
+            "candy": 248,
+            "xlCandy": 296
+          }
+        }
+      ],
+      "progressionBasis": "owned_base_form",
+      "evidenceIds": [
+        "pogoapi:pokemon_stats:ca23e7947d97",
+        "pogoapi:pokemon_types:d2979fa632e6",
+        "pogoapi:current_pokemon_moves:8dff0aa9bb68",
+        "pogoapi:cp_multiplier:61c96ee36079",
+        "pogoapi:pokemon_powerup_requirements:d8065e28e35b"
+      ]
+    },
+    {
+      "id": "alolan-marowak",
+      "dexNumber": 105,
+      "displayName": "알로라 텅구리",
+      "form": "alolan-marowak",
+      "sourceForm": "Alola",
+      "types": [
+        "불꽃",
+        "고스트"
+      ],
+      "baseStats": {
+        "attack": 144,
+        "defense": 186,
+        "stamina": 155
+      },
+      "moves": {
+        "fast": [
+          "병상첨병",
+          "바위깨기",
+          "회오리불꽃"
+        ],
+        "charged": [
+          "뼈다귀치기",
+          "섀도볼",
+          "불대문자",
+          "불꽃휠"
+        ],
+        "eliteFast": [],
+        "eliteCharged": [
+          "섀도본"
+        ]
+      },
+      "evolutionTargets": [],
+      "progressionTarget": "알로라 텅구리",
+      "progression": [
+        {
+          "level": 30,
+          "cp": 1573,
+          "cumulativeCost": {
+            "stardust": 75000,
+            "candy": 66,
+            "xlCandy": 0
+          }
+        },
+        {
+          "level": 35,
+          "cp": 1704,
+          "cumulativeCost": {
+            "stardust": 137000,
+            "candy": 130,
+            "xlCandy": 0
+          }
+        },
+        {
+          "level": 40,
+          "cp": 1835,
+          "cumulativeCost": {
+            "stardust": 225000,
+            "candy": 248,
+            "xlCandy": 0
+          }
+        },
+        {
+          "level": 50,
+          "cp": 2075,
+          "cumulativeCost": {
+            "stardust": 475000,
+            "candy": 248,
+            "xlCandy": 296
+          }
+        }
+      ],
+      "progressionBasis": "current_form",
+      "evidenceIds": [
+        "pogoapi:pokemon_stats:ca23e7947d97",
+        "pogoapi:pokemon_types:d2979fa632e6",
+        "pogoapi:current_pokemon_moves:8dff0aa9bb68",
+        "pogoapi:cp_multiplier:61c96ee36079",
+        "pogoapi:pokemon_powerup_requirements:d8065e28e35b"
+      ]
+    }
+  ]
+}
