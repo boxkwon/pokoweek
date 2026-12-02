@@ -7,7 +7,7 @@ import { PokemonGuideLink } from "../_components/pokemon-guide-link";
 import { ContextLink } from "../_components/context-link";
 import { APP_SUBTITLE } from "../_config/app";
 import { typeColors, type GuideCategory } from "../_data/guide-data";
-import { getCurrentWeek, getGuideSelectionForEvent, getGuidesByCategory, getGuidesForWeek, getRecommendedGuides, getWeekEventById } from "../_data/queries";
+import { getCurrentWeek, getEventStartDateKey, getEventsByWeekFromDate, getGuideSelectionForEvent, getGuidesByCategory, getGuidesForWeek, getRecommendedGuides, getWeekEventById } from "../_data/queries";
 import { getAppNow, getDateAtSeoulNoon, isDateKey } from "../_lib/time";
 import { withDateContext, withScheduleNavigationContext, type ScheduleNavigationContext } from "../_lib/internal-url";
 
@@ -54,9 +54,14 @@ export default async function GuideIndexPage({ searchParams }: { searchParams: S
     : getGuidesForWeek(week, selectedDate);
   const guides = getGuidesByCategory(weeklyGuides, category as GuideCategory | "all");
   const guideIds = new Set(guides.map((guide) => guide.id));
+  const relevantEvents = selectedDate ? getEventsByWeekFromDate(week, selectedDate) : week.events;
   const guideEntries = eventSelections
-    ? eventSelections.filter((item) => category === "all" ? true : Boolean(item.guide && guideIds.has(item.guide.id)))
-    : guides.map((guide) => ({ guide, pokemon: undefined }));
+    ? eventSelections.filter((item) => category === "all" ? true : Boolean(item.guide && guideIds.has(item.guide.id))).map((item) => ({ ...item, availabilityEvent: event }))
+    : guides.map((guide) => ({
+      guide,
+      pokemon: undefined,
+      availabilityEvent: relevantEvents.find((entry) => entry.guidePokemonIds.includes(guide.id) || entry.pokemon.some((pokemon) => pokemon.id === guide.id)),
+    }));
   const recommended = getRecommendedGuides(week, 4, selectedDate);
 
   return <main className="fresh-screen boss-screen guide-screen">
@@ -82,13 +87,14 @@ export default async function GuideIndexPage({ searchParams }: { searchParams: S
 
     <section className="guide-list-section">
       <SectionHeader icon={<SwordsIcon />} title={event ? `${event.title} 공략 선택` : "포켓몬 공략 목록"} description={event ? "원하는 포켓몬을 선택하세요" : "이번 주 등장 포켓몬"} />
-      {guideEntries.length > 0 ? <div className="guide-index-list">{guideEntries.map(({ guide, pokemon: entry }) => guide ? <PokemonGuideLink href={withScheduleNavigationContext(withDateContext(`/pokemon/${guide.id}`, selectedDate), scheduleContext)} key={guide.id}>
+      {guideEntries.length > 0 ? <div className="guide-index-list">{guideEntries.map(({ guide, pokemon: entry, availabilityEvent }) => guide ? <PokemonGuideLink href={withScheduleNavigationContext(withDateContext(`/pokemon/${guide.id}`, selectedDate), scheduleContext)} key={guide.id}>
           <PokemonArtwork image={guide.image} alt={guide.name} size="sm" />
           <div className="guide-index-copy">
             <CategoryBadge className={`schedule-category-badge guide-category-${guide.category}`}>{guide.categoryLabel}</CategoryBadge>
             <h3>{guide.name}</h3>
             <div className="guide-type-list">{guide.types.map((type) => <TypeBadge type={type} color={typeColors[type]} key={type} />)}</div>
             <div className="guide-index-rating"><RatingStars value={guide.rating} /><strong>{guide.reason}</strong></div>
+            {availabilityEvent && selectedDate ? <p><b>{getEventStartDateKey(availabilityEvent) > selectedDate ? "예정" : "진행 중"}</b>{availabilityEvent.dayLabel}{availabilityEvent.availabilityTime ? ` · ${availabilityEvent.availabilityTime}` : ""}</p> : null}
             <p><b>약점</b>{guide.weaknesses.map((item) => item.type).join(" · ")}</p>
           </div>
           <ChevronIcon />
