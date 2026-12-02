@@ -9,6 +9,8 @@ import { publishBatchTwo } from "../batch-2/release";
 import { BATCH_TWO_TARGETS, getBatchTwoPaths } from "../batch-2/validate";
 import { publishShadowHotfix } from "../shadow-hotfix/release";
 import { getShadowHotfixPaths, SHADOW_HOTFIX_TARGETS } from "../shadow-hotfix/prepare";
+import { publishBatchThree } from "../batch-3/release";
+import { BATCH_THREE_TARGETS, getBatchThreePaths } from "../batch-3/validate";
 
 function targets() {
   const raw = requireOption("pokemon");
@@ -81,6 +83,12 @@ async function main() {
     const virtualApproval = dryRun ? { reviewer: requireOption("reviewer"), qaCommitSha: requireOption("qa-commit"), expectedCandidateHash: requireOption("candidate-hash"), targets: targets(), ...(readOption("approved-at") ? { approvedAt: readOption("approved-at") } : {}) } : undefined;
     const result = await publishBatchTwo({ targets: targets(), dryRun, virtualApproval });
     console.log(JSON.stringify({ stage: "publish", dataset, targets: BATCH_TWO_TARGETS, dryRun, noOp: result.noOp, existingApprovedCount: result.overlays.length - result.changedIds.length, newOrChangedCount: result.changedIds.length, deletedCount: result.deletedIds.length, expectedTotalApprovedCount: result.overlays.length, existingHash: result.existingHash, resultHash: result.resultHash, resultFileHash: result.resultFileHash, changedFiles: [getBatchTwoPaths().approved], changedIds: result.changedIds, deletedIds: result.deletedIds, published: result.manifest.guides }, null, 2));
+    return;
+  }
+  if (dataset === "pokemon-guide-coverage-batch-3") {
+    const virtualApproval = dryRun ? { reviewer: requireOption("reviewer"), qaCommitSha: requireOption("qa-commit"), expectedCandidateHash: requireOption("candidate-hash"), targets: targets(), ...(readOption("approved-at") ? { approvedAt: readOption("approved-at") } : {}) } : undefined;
+    const result = await publishBatchThree({ targets: targets(), dryRun, virtualApproval });
+    console.log(JSON.stringify({ stage: "publish", dataset, targets: BATCH_THREE_TARGETS, dryRun, noOp: result.noOp, existingApprovedCount: result.overlays.length - result.changedIds.length, newOrChangedCount: result.changedIds.length, deletedCount: result.deletedIds.length, expectedTotalApprovedCount: result.overlays.length, existingHash: result.existingHash, resultHash: result.resultHash, resultFileHash: result.resultFileHash, changedFiles: [getBatchThreePaths().approved], changedIds: result.changedIds, deletedIds: result.deletedIds, preservedCount: result.preservedCount, published: result.manifest.guides }, null, 2));
     return;
   }
   if (dataset === "approved-shadow-guide-hotfix-v1") {

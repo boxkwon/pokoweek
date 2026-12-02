@@ -7,6 +7,7 @@ import { sha256 } from "../lib/hash";
 import { approveShadowHotfix, publishShadowHotfix } from "../shadow-hotfix/release";
 import { SHADOW_HOTFIX_TARGETS } from "../shadow-hotfix/prepare";
 import { validateShadowHotfix } from "../shadow-hotfix/validate";
+import { BATCH_THREE_TARGETS } from "../batch-3/validate";
 
 const root = process.cwd();
 const QA_COMMIT = "9fe7ae90bead488310d58b9916d4e9095dc8b44c";
@@ -19,7 +20,7 @@ async function isolatedData() {
   const current = JSON.parse(await readFile(approvedPath, "utf8"));
   const history = JSON.parse(await readFile(path.join(folder, "history", "approved-shadow-guide-hotfix-v1-before.json"), "utf8"));
   const previousById = new Map(history.overlays.map((item: any) => [item.id, item]));
-  const baseline = current.map((item: any) => previousById.get(item.id) ?? item);
+  const baseline = current.filter((item: any) => !BATCH_THREE_TARGETS.includes(item.id)).map((item: any) => previousById.get(item.id) ?? item);
   await writeFile(approvedPath, `${JSON.stringify(baseline, null, 2)}\n`);
   await unlink(path.join(folder, "manifests", "approved-shadow-guide-hotfix-v1.json")).catch(() => undefined);
   return folder;

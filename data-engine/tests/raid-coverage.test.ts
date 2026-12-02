@@ -77,7 +77,7 @@ test("shadow Prinplup keeps one species identity across ID, copy, artwork, and g
   const selection = getGuideSelectionForEvent(event);
   assert.equal(selection[0].pokemon.id, "shadow-prinplup");
   assert.equal(selection[0].pokemon.name, "그림자 팽태자");
-  assert.equal(selection[0].guide, undefined);
+  assert.equal(selection[0].guide?.id, "shadow-prinplup");
 });
 
 test("raid difficulty and kind filters remain independent", () => {
@@ -107,13 +107,14 @@ test("raid rotations intersect the viewed week and stop after their end", () => 
   assert(getEventsByDate(third.events, "2026-11-26").some((event) => event.id === "deoxys-five-star-2026-11-25"));
 });
 
-test("missing detailed guides never remove confirmed raid bosses", () => {
+test("newly approved guides coexist with confirmed raid bosses that still lack guides", () => {
   const week = getWeekByStartDate("2026-11-16");
   const event = week.events.find((entry) => entry.id === "regular-three-star-2026-11-16");
   assert(event);
   const selection = getGuideSelectionForEvent(event);
   assert.equal(selection.length, 3);
-  assert(selection.every((item) => item.guide === undefined));
+  assert.equal(selection.find((item) => item.pokemon.id === "alolan-marowak")?.guide?.id, "alolan-marowak");
+  assert(selection.filter((item) => item.guide === undefined).length === 2);
 });
 
 test("known forms keep exact IDs while costume raids do not reuse another guide", () => {
@@ -183,12 +184,12 @@ test("all 60 weekly raid entries resolve to a valid guide or an explicit unavail
   const deduplicatedGuides = [...deduplicatedByWeek.values()].filter(Boolean).length;
   assert.deepEqual({ entries, validGuides, unavailable, brokenLinks, wrongForms, deduplicatedEntries: deduplicatedByWeek.size, deduplicatedGuides }, {
     entries: 68,
-    validGuides: 37,
-    unavailable: 31,
+    validGuides: 46,
+    unavailable: 22,
     brokenLinks: 0,
     wrongForms: 0,
     deduplicatedEntries: 60,
-    deduplicatedGuides: 29,
+    deduplicatedGuides: 38,
   });
 });
 
@@ -211,7 +212,9 @@ test("multi-boss selection uses the same guide resolver for mixed and unavailabl
 
   const noGuides = getWeekByStartDate("2026-11-16").events.find((event) => event.id === "regular-three-star-2026-11-16");
   assert(noGuides);
-  assert(getGuideSelectionForEvent(noGuides).every((entry) => !entry.guide));
+  const newlyMixed = getGuideSelectionForEvent(noGuides);
+  assert.equal(newlyMixed.find((entry) => entry.pokemon.id === "alolan-marowak")?.guide?.id, "alolan-marowak");
+  assert.equal(newlyMixed.filter((entry) => !entry.guide).length, 2);
   assert.equal(resolveWeekEventAction(noGuides).kind, "selection");
 });
 

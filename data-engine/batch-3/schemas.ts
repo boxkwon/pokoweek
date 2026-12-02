@@ -126,5 +126,25 @@ export const BatchThreeEvidenceSchema = z.object({
   records: z.array(EvidenceRecordSchema).min(1),
 });
 
+export const BatchThreeApprovalManifestSchema = z.object({
+  schemaVersion: z.literal(1),
+  dataset: z.literal("pokemon-guide-coverage-batch-3"),
+  targets: z.array(BatchThreePokemonIdSchema).length(5),
+  candidateHash: Sha256Schema,
+  sourceSnapshotHash: Sha256Schema,
+  validationHash: Sha256Schema,
+  sourceApprovedOverlayHash: Sha256Schema,
+  sourceShadowRevisionManifestHash: Sha256Schema,
+  approvedAt: DateTimeSchema,
+  approvedBy: z.string().min(1),
+  qaCommitSha: z.string().regex(/^[0-9a-f]{40}$/),
+  preservedGuides: z.array(z.object({ id: z.string().min(1), overlayHash: Sha256Schema })).length(21),
+  guides: z.array(z.object({
+    pokemonId: BatchThreePokemonIdSchema,
+    candidateGuideHash: Sha256Schema,
+    publicationGuideHash: Sha256Schema,
+  })).length(5),
+});
+
 export type BatchThreePokemonId = z.infer<typeof BatchThreePokemonIdSchema>;
 export type BatchThreeCandidate = z.infer<typeof BatchThreeCandidateSchema>;

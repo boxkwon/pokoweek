@@ -218,8 +218,6 @@ try {
 
   const unavailableCases = [
     { date: "2026-11-14", category: "tier3", title: "모던 재킷 괴력몬", image: /pm68\.icon\.png/ },
-    { date: "2026-11-21", category: "shadow", title: "그림자 토네로스 화신폼", image: /pokemon_icon_641_11\.png/ },
-    { date: "2026-11-28", category: "special", title: "슈퍼 메가픽시", image: /pokeapi-36-clefable\.png/ },
   ];
   for (const item of unavailableCases) {
     await page.goto(`${baseUrl}/schedule?date=${item.date}&category=${item.category}`, { waitUntil: "networkidle" });
@@ -235,10 +233,19 @@ try {
     assert.equal(await dialog.count(), 0);
   }
 
-  await page.goto(`${baseUrl}/schedule?date=2026-11-28&category=all`, { waitUntil: "networkidle" });
-  const tornadusTrigger = page.locator(".schedule-raid-row", { hasText: "그림자 토네로스 화신폼" }).first().locator(".schedule-raid-touch-target");
-  const clefableTrigger = page.locator(".schedule-raid-row", { hasText: "슈퍼 메가픽시" }).first().locator(".schedule-raid-touch-target");
-  await tornadusTrigger.focus();
+  for (const item of [
+    { date: "2026-11-21", category: "shadow", title: "그림자 토네로스 화신폼", route: /\/pokemon\/shadow-tornadus-incarnate/ },
+    { date: "2026-11-28", category: "special", title: "슈퍼 메가픽시", route: /\/pokemon\/super-mega-clefable/ },
+  ]) {
+    await page.goto(`${baseUrl}/schedule?date=${item.date}&category=${item.category}`, { waitUntil: "networkidle" });
+    await page.locator(".schedule-raid-row", { hasText: item.title }).first().locator(".schedule-raid-touch-target").click();
+    await page.waitForURL(item.route);
+  }
+
+  await page.goto(`${baseUrl}/schedule?date=2026-11-14&category=all`, { waitUntil: "networkidle" });
+  const unavailableTrigger = page.locator(".schedule-raid-row", { hasText: "모던 재킷 괴력몬" }).first().locator(".schedule-raid-touch-target");
+  const backgroundTrigger = page.locator(".schedule-raid-row").filter({ hasNotText: "모던 재킷 괴력몬" }).first().locator(".schedule-raid-touch-target");
+  await unavailableTrigger.focus();
   await page.keyboard.press("Enter");
   const trappedDialog = page.getByRole("dialog");
   assert.equal(await trappedDialog.count(), 1);
@@ -251,24 +258,23 @@ try {
   assert.equal(await page.locator("main").evaluate((element) => element.inert), true);
   await page.keyboard.press("Enter");
   assert.equal(await page.getByRole("dialog").count(), 0);
-  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label")?.includes("그림자 토네로스 화신폼"));
-  assert.equal(await tornadusTrigger.evaluate((element) => document.activeElement === element), true);
+  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label")?.includes("모던 재킷 괴력몬"));
+  assert.equal(await unavailableTrigger.evaluate((element) => document.activeElement === element), true);
   assert.equal(await page.locator("main").evaluate((element) => element.inert), false);
-  const clefableBox = await clefableTrigger.boundingBox();
-  assert(clefableBox);
+  const backgroundBox = await backgroundTrigger.boundingBox();
+  assert(backgroundBox);
   await page.keyboard.press("Space");
   assert.equal(await page.getByRole("dialog").count(), 1);
-  assert.match(await page.getByRole("dialog").innerText(), /그림자 토네로스 화신폼/);
-  await page.mouse.click(clefableBox.x + clefableBox.width / 2, clefableBox.y + clefableBox.height / 2);
+  assert.match(await page.getByRole("dialog").innerText(), /모던 재킷 괴력몬/);
+  await page.mouse.click(backgroundBox.x + backgroundBox.width / 2, backgroundBox.y + backgroundBox.height / 2);
   assert.equal(await page.getByRole("dialog").count(), 0);
-  assert.equal(await page.locator("body").getByText("슈퍼 메가픽시", { exact: true }).count() > 0, true);
-  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label")?.includes("그림자 토네로스 화신폼"));
-  await tornadusTrigger.click();
+  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label")?.includes("모던 재킷 괴력몬"));
+  await unavailableTrigger.click();
   assert.equal(await page.getByRole("dialog").count(), 1);
   await page.keyboard.press("Escape");
   assert.equal(await page.getByRole("dialog").count(), 0);
-  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label")?.includes("그림자 토네로스 화신폼"));
-  assert.equal(await tornadusTrigger.evaluate((element) => document.activeElement === element), true);
+  await page.waitForFunction(() => document.activeElement?.getAttribute("aria-label")?.includes("모던 재킷 괴력몬"));
+  assert.equal(await unavailableTrigger.evaluate((element) => document.activeElement === element), true);
 
   await page.goto(`${baseUrl}/schedule?date=2026-11-26&category=mega`, { waitUntil: "networkidle" });
   const megaMetagross = page.locator(".schedule-raid-row", { hasText: "메가메타그로스" }).first();

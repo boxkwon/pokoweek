@@ -74,17 +74,17 @@ test("common Shadow guard blocks missing instructions and revised approved guide
   assert.deepEqual(audit.releaseBlockers, []);
 });
 
-test("candidate flag controls Batch 3 visibility without changing the approved 21 guides", { concurrency: false }, async () => {
+test("published Batch 3 is visible without the Candidate flag and retains all 26 approved guides", { concurrency: false }, async () => {
   const approvedBytes = await readFile(path.join(root, "data/approved/app-guide-overlays.json"));
-  assert.equal(createHash("sha256").update(approvedBytes).digest("hex"), "2390ca8e8b941fc7f51074aafdb841137f24d3b0a4c65c1b6c2784895a30ce1c");
-  assert.equal((JSON.parse(approvedBytes.toString()) as unknown[]).length, 21);
+  assert.equal(createHash("sha256").update(approvedBytes).digest("hex"), "67c804d9373202d99944674bc9c42cb091451814a2b0fc45cc4dc25c0887ddc6");
+  assert.equal((JSON.parse(approvedBytes.toString()) as unknown[]).length, 26);
   const oldFlag = process.env.NEXT_PUBLIC_ENABLE_CANDIDATE_GUIDES;
   const oldEnv = process.env.VERCEL_ENV;
   try {
     process.env.NEXT_PUBLIC_ENABLE_CANDIDATE_GUIDES = "false";
     process.env.VERCEL_ENV = "production";
     const production = applyApprovedGuideOverlays([{ id: "kyurem", name: "큐레무" }]);
-    for (const id of BATCH_THREE_TARGETS) assert.equal(production.some((item) => item.id === id), false);
+    for (const id of BATCH_THREE_TARGETS) assert.equal(production.some((item) => item.id === id), true);
     process.env.NEXT_PUBLIC_ENABLE_CANDIDATE_GUIDES = "true";
     process.env.VERCEL_ENV = "preview";
     const preview = applyApprovedGuideOverlays([{ id: "kyurem", name: "큐레무" }]);

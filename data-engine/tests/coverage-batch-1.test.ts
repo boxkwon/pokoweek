@@ -79,9 +79,9 @@ test("Preview and published Production expose the five reviewed Batch 1 routes",
   }
 });
 
-test("the approved overlay retains all five published Batch 1 guides after Batch 2", async () => {
+test("the approved overlay retains all five published Batch 1 guides after Batch 3", async () => {
   const bytes = await readFile(path.join(root, "data/approved/app-guide-overlays.json"));
   const overlays = JSON.parse(bytes.toString()) as { id: string }[];
-  assert.equal(overlays.length, 21);
+  assert.equal(overlays.length, 26);
   for (const id of BATCH_ONE_TARGETS) assert.ok(overlays.some((overlay) => overlay.id === id));
 });

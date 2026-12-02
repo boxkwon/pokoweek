@@ -94,9 +94,9 @@ test("approved coverage overlays load in Production without the Candidate flag",
   }
 });
 
-test("approved Production overlay matches the current 21-guide publication", async () => {
+test("approved Production overlay matches the current 26-guide publication", async () => {
   const bytes = await readFile(path.join(process.cwd(), "data/approved/app-guide-overlays.json"));
-  assert.equal(createHash("sha256").update(bytes).digest("hex"), "2390ca8e8b941fc7f51074aafdb841137f24d3b0a4c65c1b6c2784895a30ce1c");
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), "67c804d9373202d99944674bc9c42cb091451814a2b0fc45cc4dc25c0887ddc6");
 });
 
 test("coverage QA copy keeps form-change, limited-move, and PvP caps accurate", async () => {

@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "dataset": "pokemon-guide-coverage-batch-3",
+  "targets": [
+    "shadow-larvitar",
+    "shadow-prinplup",
+    "shadow-poliwhirl",
+    "mega-houndoom",
+    "alolan-marowak"
+  ],
+  "candidateHash": "f08e278b716f8c45a42a87f5a0542aaf2196cae4a6ac049f4075bb7a81e7b8e0",
+  "sourceSnapshotHash": "233d11ac47d395eb6354452e8780992f8eb0d4893b756d47e0e0c9f154183e70",
+  "validationHash": "7bf66832526312f7f5923613ba104c557e514dd2f0b05690c6ea397d1c9a57ff",
+  "sourceApprovedOverlayHash": "2390ca8e8b941fc7f51074aafdb841137f24d3b0a4c65c1b6c2784895a30ce1c",
+  "sourceShadowRevisionManifestHash": "92d733fae82026ca6f0313a521f57a0595c56eddf1a0d30604b22d798ee0b7e1",
+  "approvedAt": "2026-12-02T04:50:47.000Z",
+  "approvedBy": "boxkwon",
+  "qaCommitSha": "9fe7ae90bead488310d58b9916d4e9095dc8b44c",
+  "preservedGuides": [
+    {
+      "id": "kyurem",
+      "overlayHash": "8e52a7a91e3f473f31b69a54d89f47c52e5a61080dea6ad839382ef04cf7b59a"
+    },
+    {
+      "id": "white-kyurem",
+      "overlayHash": "1847ceb82e6c32cacfe724c63983fbba07e256ed5d0a765eb068f9bc53671cf3"
+    },
+    {
+      "id": "black-kyurem",
+      "overlayHash": "66b5ff1ae984b51ba2366a5d376bcd9748b70dc405e247ca39cd1fb153f9cc2a"
+    },
+    {
+      "id": "cresselia",
+      "overlayHash": "ad9116903c1213c59c6072c15b83895c1c9ddfdbd757358c8f579eabc0329218"
+    },
+    {
+      "id": "mega-banette",
+      "overlayHash": "e282237ae8e466be48c67ac1e3e038870c46a3c0bf93328480c3619183474182"
+    },
+    {
+      "id": "eternamax-eternatus",
+      "overlayHash": "8937228faae6561e05a5eb71ee4bf7cf35f43cd3ab56268fbbe98a0fa0a0fbb8"
+    },
+    {
+      "id": "zamazenta-crowned",
+      "overlayHash": "188d6dcbd81316bef87727978012ba54260f7d17af10f50485bcd7599a7597e0"
+    },
+    {
+      "id": "druddigon",
+      "overlayHash": "024c286b5d4e69b7a007c02c0bfc2ef8a612327ac8b6ddf1fa54e4176cfb9303"
+    },
+    {
+      "id": "orthworm",
+      "overlayHash": "67f517d7f723b30cfeabdee989faf0d8848a749fc27913889c99439f5efce0f4"
+    },
+    {
+      "id": "zekrom",
+      "overlayHash": "7e161972135561353c087662b369a15d3df66c86b3cef8948fe20c0c99eedbba"
+    },
+    {
+      "id": "reshiram",
+      "overlayHash": "f40944894aaf03fc9b14f6068102280204c96578cfe67c8fceeea9421f44bf38"
+    },
+    {
+      "id": "super-mega-clefable",
+      "overlayHash": "8d6ed0dd26f7081d9df8c7c56dcb1a45ae292b5b7821807142d1815b240b2103"
+    },
+    {
+      "id": "mega-metagross",
+      "overlayHash": "2deac4746ea5f71cc0c0817c517882bd4484b89475b7a4055058207f870eaf0a"
+    },
+    {
+      "id": "shadow-cranidos",
+      "overlayHash": "273bb88496eb60597f6baa46cde4ea216a625194d7d3fa5be8d09412dc750f44"
+    },
+    {
+      "id": "shadow-tornadus-incarnate",
+      "overlayHash": "07201000f39aa7a0edf14d6d2cbf03edbe0f24be26c84116df1b1d45b2da17af"
+    },
+    {
+      "id": "deoxys-defense",
+      "overlayHash": "d15fe27839a802f31f1a31530416b275192de10c6e02344202b5f9fb58b9ea78"
+    },
+    {
+      "id": "deoxys-normal",
+      "overlayHash": "e8d341acca846f13c8a9f664d7e5cfa19e1cfef9a2525872ce7704c323af65b8"
+    },
+    {
+      "id": "deoxys-attack",
+      "overlayHash": "24c7cea33191e0902ea95fc865a37f8f4d942560faf6b3d242e802198a19c029"
+    },
+    {
+      "id": "deoxys-speed",
+      "overlayHash": "fcf28195a4aca86957bbbe5fad6488b2d771a11f8e8cb17377d146fa721ac635"
+    },
+    {
+      "id": "shadow-piloswine",
+      "overlayHash": "debdc3b01f76d1d0de12aede5d9fca3d0ad8de52c15e32300174b8536dd7a2ba"
+    },
+    {
+      "id": "shadow-mudkip",
+      "overlayHash": "17131794a6fc76769298befa65f64242af10adfb285aefce6a8d4c927b00c8e3"
+    }
+  ],
+  "guides": [
+    {
+      "pokemonId": "shadow-larvitar",
+      "candidateGuideHash": "ce529f992cbba548f47a58797e405a1dcdde2bd379069d3760039173e3205ace",
+      "publicationGuideHash": "ce529f992cbba548f47a58797e405a1dcdde2bd379069d3760039173e3205ace"
+    },
+    {
+      "pokemonId": "shadow-prinplup",
+      "candidateGuideHash": "bfb42860a9ee2af38b0616e0882f910c8529b673ada29f6f05f80f5add483f76",
+      "publicationGuideHash": "bfb42860a9ee2af38b0616e0882f910c8529b673ada29f6f05f80f5add483f76"
+    },
+    {
+      "pokemonId": "shadow-poliwhirl",
+      "candidateGuideHash": "4f92bae8b7259ad76531558485c36f3fd6416da70c144f7816854fba18b4cb77",
+      "publicationGuideHash": "4f92bae8b7259ad76531558485c36f3fd6416da70c144f7816854fba18b4cb77"
+    },
+    {
+      "pokemonId": "mega-houndoom",
+      "candidateGuideHash": "db05777fe477be3d0e6dc4827e94b8c3c031345faa5d2c4bdc1fbbbacb10b233",
+      "publicationGuideHash": "db05777fe477be3d0e6dc4827e94b8c3c031345faa5d2c4bdc1fbbbacb10b233"
+    },
+    {
+      "pokemonId": "alolan-marowak",
+      "candidateGuideHash": "3ab13420acfd91520ac6d8f2b6e8ed01f528dd7dd93b2260630389c52f52efc3",
+      "publicationGuideHash": "3ab13420acfd91520ac6d8f2b6e8ed01f528dd7dd93b2260630389c52f52efc3"
+    }
+  ]
+}

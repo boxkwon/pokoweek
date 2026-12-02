@@ -20,7 +20,7 @@ export async function validateShadowHotfix(root = dataRoot) {
   const issues: Issue[] = [];
   const ids = bundle.candidates.map((item) => item.pokemonId);
   if (new Set(ids).size !== 4 || SHADOW_HOTFIX_TARGETS.some((id) => !ids.includes(id))) issues.push({ code: "target_mismatch", message: "Hotfix는 지정된 Shadow 4종만 포함해야 합니다.", severity: "error" });
-  if (new Set(approved.map((item) => item.id)).size !== approved.length || approved.length !== 21) issues.push({ code: "approved_count", message: "기존 승인 21종 또는 ID 무결성이 깨졌습니다.", severity: "error" });
+  if (new Set(approved.map((item) => item.id)).size !== approved.length || approved.length < 21) issues.push({ code: "approved_count", message: "기존 승인 21종 또는 ID 무결성이 깨졌습니다.", severity: "error" });
   if (batchThree.candidateHash !== bundle.batchThreeCandidateHash) issues.push({ code: "batch3_changed", message: "Batch 3 Candidate semantic hash가 변경됐습니다.", severity: "error" });
   const evidenceIds = new Set(evidence.records.map((item) => item.id));
   const readiness = bundle.candidates.map((candidate) => {

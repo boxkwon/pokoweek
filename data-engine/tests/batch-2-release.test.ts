@@ -38,19 +38,19 @@ test("Batch 2 guards exact allowlist, independent Deoxys forms, Shadow costs, an
   await assert.rejects(() => approveBatchTwo({ ...opts, targets: BATCH_TWO_TARGETS.slice(0, 4), dryRun: true }), /Targets must be exactly/);
 });
 
-test("Batch 2 dry-run preserves 16 guides and projects exactly five standalone guides", async () => {
+test("Batch 2 dry-run preserves 21 guides and projects exactly five standalone guides", async () => {
   const root = await isolatedRoot();
   const before = await readFile(getBatchTwoPaths(root).approved, "utf8");
   const opts = await options(root);
   const approval = await approveBatchTwo({ ...opts, dryRun: true });
   const publication = await publishBatchTwo({ targets: BATCH_TWO_TARGETS, dataRoot: root, dryRun: true, virtualApproval: opts });
-  assert.equal(approval.existingApprovedCount, 16);
+  assert.equal(approval.existingApprovedCount, 21);
   assert.equal(approval.newApprovedCount, 5);
-  assert.equal(approval.expectedTotalApprovedCount, 21);
+  assert.equal(approval.expectedTotalApprovedCount, 26);
   assert.deepEqual(publication.changedIds, [...BATCH_TWO_TARGETS]);
   assert.deepEqual(publication.deletedIds, []);
-  assert.equal(publication.overlays.length, 21);
-  assert.equal(new Set(publication.overlays.map((item) => item.id)).size, 21);
+  assert.equal(publication.overlays.length, 26);
+  assert.equal(new Set(publication.overlays.map((item) => item.id)).size, 26);
   assert.equal(await readFile(getBatchTwoPaths(root).approved, "utf8"), before);
 });
 

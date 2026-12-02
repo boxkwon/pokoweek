@@ -9,6 +9,8 @@ import { approveBatchTwo } from "../batch-2/release";
 import { BATCH_TWO_TARGETS, getBatchTwoPaths } from "../batch-2/validate";
 import { approveShadowHotfix } from "../shadow-hotfix/release";
 import { getShadowHotfixPaths, SHADOW_HOTFIX_TARGETS } from "../shadow-hotfix/prepare";
+import { approveBatchThree } from "../batch-3/release";
+import { BATCH_THREE_TARGETS, getBatchThreePaths } from "../batch-3/validate";
 
 function targets() {
   const raw = requireOption("pokemon");
@@ -77,6 +79,11 @@ async function main() {
   if (dataset === "pokemon-guide-coverage-batch-2") {
     const result = await approveBatchTwo({ reviewer: requireOption("reviewer"), qaCommitSha: requireOption("qa-commit"), expectedCandidateHash: requireOption("candidate-hash"), targets: targets(), dryRun, ...(readOption("approved-at") ? { approvedAt: readOption("approved-at") } : {}) });
     console.log(JSON.stringify({ stage: "approve", dataset, targets: BATCH_TWO_TARGETS, dryRun, noOp: result.noOp, existingApprovedCount: result.existingApprovedCount, newApprovedCount: result.newApprovedCount, expectedTotalApprovedCount: result.expectedTotalApprovedCount, candidateHash: result.manifest.candidateHash, manifestSemanticHash: result.manifestSemanticHash, manifestFileHash: result.manifestFileHash, changedFiles: [getBatchTwoPaths().approval], guides: result.manifest.guides, publicationPerformed: false }, null, 2));
+    return;
+  }
+  if (dataset === "pokemon-guide-coverage-batch-3") {
+    const result = await approveBatchThree({ reviewer: requireOption("reviewer"), qaCommitSha: requireOption("qa-commit"), expectedCandidateHash: requireOption("candidate-hash"), targets: targets(), dryRun, ...(readOption("approved-at") ? { approvedAt: readOption("approved-at") } : {}) });
+    console.log(JSON.stringify({ stage: "approve", dataset, targets: BATCH_THREE_TARGETS, dryRun, noOp: result.noOp, existingApprovedCount: result.existingApprovedCount, newApprovedCount: result.newApprovedCount, expectedTotalApprovedCount: result.expectedTotalApprovedCount, candidateHash: result.manifest.candidateHash, manifestSemanticHash: result.manifestSemanticHash, manifestFileHash: result.manifestFileHash, changedFiles: [getBatchThreePaths().approval], guides: result.manifest.guides, publicationPerformed: false }, null, 2));
     return;
   }
   if (dataset === "approved-shadow-guide-hotfix-v1") {

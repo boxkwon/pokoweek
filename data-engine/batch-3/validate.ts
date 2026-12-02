@@ -23,6 +23,8 @@ export function getBatchThreePaths(root = dataRoot) {
     priority: path.join(root, "validation", "pokemon-guide-coverage-batch-3-priority.md"),
     preview: path.join(root, "preview", "pokemon-guide-coverage-batch-3-overlays.json"),
     approved: path.join(root, "approved", "app-guide-overlays.json"),
+    approval: path.join(root, "manifests", "pokemon-guide-coverage-batch-3-approved.json"),
+    shadowRevisionManifest: path.join(root, "manifests", "approved-shadow-guide-hotfix-v1.json"),
     audit: path.join(root, "validation", "raid-coverage-audit-2026-11.md"),
   } as const;
 }
