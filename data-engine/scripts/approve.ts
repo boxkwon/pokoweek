@@ -7,6 +7,8 @@ import { approveBatchOne } from "../batch-1/release";
 import { BATCH_ONE_TARGETS, getBatchOnePaths } from "../batch-1/validate";
 import { approveBatchTwo } from "../batch-2/release";
 import { BATCH_TWO_TARGETS, getBatchTwoPaths } from "../batch-2/validate";
+import { approveShadowHotfix } from "../shadow-hotfix/release";
+import { getShadowHotfixPaths, SHADOW_HOTFIX_TARGETS } from "../shadow-hotfix/prepare";
 
 function targets() {
   const raw = requireOption("pokemon");
@@ -75,6 +77,11 @@ async function main() {
   if (dataset === "pokemon-guide-coverage-batch-2") {
     const result = await approveBatchTwo({ reviewer: requireOption("reviewer"), qaCommitSha: requireOption("qa-commit"), expectedCandidateHash: requireOption("candidate-hash"), targets: targets(), dryRun, ...(readOption("approved-at") ? { approvedAt: readOption("approved-at") } : {}) });
     console.log(JSON.stringify({ stage: "approve", dataset, targets: BATCH_TWO_TARGETS, dryRun, noOp: result.noOp, existingApprovedCount: result.existingApprovedCount, newApprovedCount: result.newApprovedCount, expectedTotalApprovedCount: result.expectedTotalApprovedCount, candidateHash: result.manifest.candidateHash, manifestSemanticHash: result.manifestSemanticHash, manifestFileHash: result.manifestFileHash, changedFiles: [getBatchTwoPaths().approval], guides: result.manifest.guides, publicationPerformed: false }, null, 2));
+    return;
+  }
+  if (dataset === "approved-shadow-guide-hotfix-v1") {
+    const result = await approveShadowHotfix({ reviewer: requireOption("reviewer"), releaseCommitSha: requireOption("qa-commit"), expectedCandidateHash: requireOption("candidate-hash"), targets: targets(), reason: requireOption("reason"), dryRun, ...(readOption("approved-at") ? { revisedAt: readOption("approved-at") } : {}) });
+    console.log(JSON.stringify({ stage: "revision-approve", dataset, targets: SHADOW_HOTFIX_TARGETS, dryRun, noOp: result.noOp, existingApprovedCount: 21, revisedCount: 4, expectedTotalApprovedCount: 21, candidateHash: result.manifest.candidateHash, manifestHash: result.manifestHash, changedFiles: [getShadowHotfixPaths().manifest], revisions: result.manifest.revisions, publicationPerformed: false }, null, 2));
     return;
   }
   if (dataset !== "kyurem-family") throw new Error(`Unsupported approval dataset: ${dataset}`);

@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-02T16:00:00+09:00",
+  "targets": [
+    "shadow-mudkip",
+    "shadow-cranidos",
+    "shadow-piloswine",
+    "shadow-tornadus-incarnate"
+  ],
+  "existingApprovedCount": 21,
+  "sourceApprovedOverlayHash": "d12581d560314069a849e671e5bcce95577d9e68b161c011789d720bae8e72f3",
+  "currentApprovedOverlayHash": "d12581d560314069a849e671e5bcce95577d9e68b161c011789d720bae8e72f3",
+  "candidateHash": "490be58f752ec18b5c7df5245061625b20b9268afe4e215a3eef61ffb6ad722d",
+  "evidenceHash": "1622f956c597c43fb5214181386489b621fede9c44dc58bf8d41b3e1e456e30e",
+  "batchThreeCandidateHash": "f08e278b716f8c45a42a87f5a0542aaf2196cae4a6ac049f4075bb7a81e7b8e0",
+  "structuralComplete": true,
+  "editorialReadiness": [
+    {
+      "pokemonId": "shadow-mudkip",
+      "structuralComplete": true,
+      "editorialReady": true
+    },
+    {
+      "pokemonId": "shadow-cranidos",
+      "structuralComplete": true,
+      "editorialReady": true
+    },
+    {
+      "pokemonId": "shadow-piloswine",
+      "structuralComplete": true,
+      "editorialReady": true
+    },
+    {
+      "pokemonId": "shadow-tornadus-incarnate",
+      "structuralComplete": true,
+      "editorialReady": true
+    }
+  ],
+  "issues": [],
+  "approvalPerformed": false,
+  "publicationPerformed": false,
+  "validationHash": "e98d78f6b12a6e1142721c540bee0463972d55ccdc54e57c1f8cd7c53935ed31"
+}

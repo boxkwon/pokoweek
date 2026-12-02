@@ -63,7 +63,8 @@ export function validateShadowGuideGuard(guideValue: unknown, expectedEvolutionB
   }
   const progression = guide.progression;
   if (progression?.costStatus !== "check_in_game" || progression.stages?.some((stage) => stage.cumulativeCost !== null)) issues.push({ code: "shadow_cost", message: "일반 포켓몬 비용을 Shadow 확정 비용으로 사용할 수 없습니다.", severity: "error", critical: true });
-  if (training.investmentSequence.length < 5 || !training.investmentSequence.some((step) => step.includes("진화")) || !training.investmentSequence.some((step) => step.includes("강화"))) issues.push({ code: "investment_sequence", message: "진화 전후 투자 순서가 구조화되어 있지 않습니다.", severity: "error", critical: false });
+  const needsEvolutionStep = expectedEvolutionBranches > 0;
+  if (training.investmentSequence.length < 5 || (needsEvolutionStep && !training.investmentSequence.some((step) => step.includes("진화"))) || !training.investmentSequence.some((step) => step.includes("강화"))) issues.push({ code: "investment_sequence", message: needsEvolutionStep ? "진화 전후 투자 순서가 구조화되어 있지 않습니다." : "기술 확인과 강화 투자 순서가 구조화되어 있지 않습니다.", severity: "error", critical: false });
   return issues;
 }
 
