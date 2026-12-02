@@ -1,5 +1,6 @@
 import { getAppNow } from "../_lib/time";
 import { withDateContext } from "../_lib/internal-url";
+import { decemberScheduleEvents } from "./december-schedule-data";
 import { crossWeekEvents, eventsById, pokemonGuides, preparationPlans, weekGuides, type GuideCategory, type ScheduleFilter, type WeekEvent, type WeekGuide } from "./guide-data";
 import { enrichRaidEvent, isRaidRotationEvent, raidCoverageEvents } from "./raid-rotation-data";
 
@@ -38,6 +39,7 @@ export function getWeekByStartDate(startDate: string): WeekGuide {
   const existing = weekGuides.find((week) => week.startDate === startDate);
   const endDate = addDaysToDateKey(startDate, 6);
   const coverage = raidCoverageEvents.filter((event) => getEventStartDateKey(event) <= endDate && getEventEndDateKey(event) >= startDate);
+  const december = decemberScheduleEvents.filter((event) => getEventStartDateKey(event) <= endDate && getEventEndDateKey(event) >= startDate);
   if (existing) {
     const eventIds = new Set(existing.events.map((event) => event.id));
     return {
@@ -45,6 +47,7 @@ export function getWeekByStartDate(startDate: string): WeekGuide {
       events: [
         ...existing.events.map(enrichRaidEvent),
         ...coverage.filter((event) => !eventIds.has(event.id)),
+        ...december.filter((event) => !eventIds.has(event.id)),
       ],
     };
   }
@@ -58,6 +61,7 @@ export function getWeekByStartDate(startDate: string): WeekGuide {
     events: [
       ...crossWeekEvents.filter((event) => getEventStartDateKey(event) <= endDate && getEventEndDateKey(event) >= startDate).map(enrichRaidEvent),
       ...coverage,
+      ...december,
     ],
   };
 }

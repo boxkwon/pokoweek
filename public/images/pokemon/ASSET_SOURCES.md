@@ -1,8 +1,10 @@
 # Raid artwork sources
 
-The `pokeapi-*.png` files in this directory were retrieved on 2026-11-25 from the
+The `pokeapi-*.png` files in this directory were retrieved on 2026-11-25 and
+2026-12-02 from the
 [PokeAPI sprites repository](https://github.com/PokeAPI/sprites), using its
-`sprites/pokemon/other/official-artwork/` collection.
+`sprites/pokemon/other/official-artwork/` collection. The female Frillish asset
+uses the same repository's `sprites/pokemon/other/home/female/` collection.
 
 - Repository license: CC0 1.0 Universal
 - Image copyright notice: image contents are Copyright The Pokémon Company
