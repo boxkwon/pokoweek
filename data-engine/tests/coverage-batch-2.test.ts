@@ -64,8 +64,8 @@ test("published Batch 2 appears without the Candidate flag and matches Preview r
   }
 });
 
-test("the approved 21-guide overlay matches the Batch 2 publication", async () => {
+test("the approved 21-guide overlay includes the reviewed Shadow revision", async () => {
   const bytes = await readFile(path.join(root, "data/approved/app-guide-overlays.json"));
-  assert.equal(createHash("sha256").update(bytes).digest("hex"), "d12581d560314069a849e671e5bcce95577d9e68b161c011789d720bae8e72f3");
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), "2390ca8e8b941fc7f51074aafdb841137f24d3b0a4c65c1b6c2784895a30ce1c");
   assert.equal((JSON.parse(bytes.toString()) as unknown[]).length, 21);
 });

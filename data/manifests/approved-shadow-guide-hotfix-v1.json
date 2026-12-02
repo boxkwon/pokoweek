@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "dataset": "approved-shadow-guide-hotfix-v1",
+  "revisionId": "shadow-guide-hotfix-v1",
+  "targets": [
+    "shadow-mudkip",
+    "shadow-cranidos",
+    "shadow-piloswine",
+    "shadow-tornadus-incarnate"
+  ],
+  "candidateHash": "490be58f752ec18b5c7df5245061625b20b9268afe4e215a3eef61ffb6ad722d",
+  "evidenceHash": "1622f956c597c43fb5214181386489b621fede9c44dc58bf8d41b3e1e456e30e",
+  "validationHash": "e98d78f6b12a6e1142721c540bee0463972d55ccdc54e57c1f8cd7c53935ed31",
+  "sourceApprovedOverlayHash": "d12581d560314069a849e671e5bcce95577d9e68b161c011789d720bae8e72f3",
+  "batchThreeCandidateHash": "f08e278b716f8c45a42a87f5a0542aaf2196cae4a6ac049f4075bb7a81e7b8e0",
+  "revisedAt": "2026-12-02T02:10:42.000Z",
+  "revisedBy": "boxkwon",
+  "reason": "Shadow 화풀이 및 진화 한정 스페셜 기술 선행 조건 보완",
+  "releaseCommitSha": "3cc19dd3b564ca6e62fe1421e4cfe44224336585",
+  "revisions": [
+    {
+      "pokemonId": "shadow-mudkip",
+      "previousOverlayHash": "9f1816131713c3f3a2bd0d04a4a931ce41a4d621fc342302dd4849493dfd0272",
+      "previousGuideHash": "fafaf008494fda9674fe709c9695c21e25c31b812ef79b91cb5d832eee7a9eb5",
+      "revisedGuideHash": "a47e9f83ba7773fabb96c273f2237742d48bfcdce6572427bc40135b21c85981",
+      "previousApprovedAt": "2026-11-26T15:57:13+09:00",
+      "previousValidationHash": "71257f890a55c172dd988abf600a9701c9835d7392b924a8b44761f5a2373793"
+    },
+    {
+      "pokemonId": "shadow-cranidos",
+      "previousOverlayHash": "58b88d6f653ba6f292a5c402f5c9977635ced70a41b37355a0db2dd4a9819815",
+      "previousGuideHash": "e0fe78a6e8f8a28a1cebc19ee5c850bdf7117d91844cb434268d402ab3439aa3",
+      "revisedGuideHash": "0bc9c6060662f406df969f5661cc04369d960041efd583fce553b4325d467bac",
+      "previousApprovedAt": "2026-11-26T12:00:00.000Z",
+      "previousValidationHash": "522d5cd4d93ab8088a22d10ad262532430f93638b8da6191a3fa44fb34cdfe06"
+    },
+    {
+      "pokemonId": "shadow-piloswine",
+      "previousOverlayHash": "db2777bca9ef6cd544f2c1574203c733e681a197dc71d5c81fb8911dd07d8474",
+      "previousGuideHash": "7edd23224b088db1f6fe0921e146baa9d9c26137b8c11520c5cedcbb8520be2c",
+      "revisedGuideHash": "8f705e43198ea71fdccdbc1b81e4a4b6c830415b4691fef37c4c56a395bcecf9",
+      "previousApprovedAt": "2026-11-26T15:57:13+09:00",
+      "previousValidationHash": "71257f890a55c172dd988abf600a9701c9835d7392b924a8b44761f5a2373793"
+    },
+    {
+      "pokemonId": "shadow-tornadus-incarnate",
+      "previousOverlayHash": "af159d295acf5940043e85abc329070c28c968775bfd37a85bcb1853cc8fd0b4",
+      "previousGuideHash": "b263e68473a28452c37def80b3fded79319596beb75f94a0c69b82c6834108b7",
+      "revisedGuideHash": "714ae692c2146d15acc7e8707c524d979c02f4301633bb53db903ca046aaccc2",
+      "previousApprovedAt": "2026-11-26T12:00:00.000Z",
+      "previousValidationHash": "522d5cd4d93ab8088a22d10ad262532430f93638b8da6191a3fa44fb34cdfe06"
+    }
+  ]
+}

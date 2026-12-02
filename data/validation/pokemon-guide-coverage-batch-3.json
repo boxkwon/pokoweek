@@ -3,7 +3,7 @@
   "generatedAt": "2026-12-02T12:00:00+09:00",
   "normalizedHash": "4700b7777ae8a215548b63738ddcd162e043187fe5ca6b279e0ae7a117a31b9c",
   "candidateHash": "f08e278b716f8c45a42a87f5a0542aaf2196cae4a6ac049f4075bb7a81e7b8e0",
-  "approvedOverlayHashBefore": "d12581d560314069a849e671e5bcce95577d9e68b161c011789d720bae8e72f3",
+  "approvedOverlayHashBefore": "2390ca8e8b941fc7f51074aafdb841137f24d3b0a4c65c1b6c2784895a30ce1c",
   "originalD": 30,
   "completedBeforeBatchThree": 10,
   "remainingBeforeBatchThree": 20,
@@ -64,7 +64,7 @@
   "approvedShadowAudit": {
     "schemaVersion": 1,
     "generatedAt": "2026-12-02T12:00:00+09:00",
-    "approvedOverlayHash": "d12581d560314069a849e671e5bcce95577d9e68b161c011789d720bae8e72f3",
+    "approvedOverlayHash": "2390ca8e8b941fc7f51074aafdb841137f24d3b0a4c65c1b6c2784895a30ce1c",
     "targets": [
       "shadow-cranidos",
       "shadow-tornadus-incarnate",
@@ -77,70 +77,35 @@
         "found": true,
         "limitedChargedMove": false,
         "critical": false,
-        "issues": [
-          {
-            "code": "missing_shadow_training",
-            "message": "구조화된 Shadow 육성 조건이 없습니다.",
-            "severity": "error",
-            "critical": false
-          }
-        ]
+        "issues": []
       },
       {
         "pokemonId": "shadow-tornadus-incarnate",
         "found": true,
         "limitedChargedMove": false,
         "critical": false,
-        "issues": [
-          {
-            "code": "missing_shadow_training",
-            "message": "구조화된 Shadow 육성 조건이 없습니다.",
-            "severity": "error",
-            "critical": false
-          }
-        ]
+        "issues": []
       },
       {
         "pokemonId": "shadow-piloswine",
         "found": true,
         "limitedChargedMove": false,
         "critical": false,
-        "issues": [
-          {
-            "code": "missing_shadow_training",
-            "message": "구조화된 Shadow 육성 조건이 없습니다.",
-            "severity": "error",
-            "critical": false
-          }
-        ]
+        "issues": []
       },
       {
         "pokemonId": "shadow-mudkip",
         "found": true,
         "limitedChargedMove": true,
-        "critical": true,
-        "issues": [
-          {
-            "code": "missing_shadow_training",
-            "message": "구조화된 Shadow 육성 조건이 없습니다.",
-            "severity": "error",
-            "critical": true
-          }
-        ]
+        "critical": false,
+        "issues": []
       }
     ],
-    "remediationRequired": [
-      "shadow-cranidos",
-      "shadow-tornadus-incarnate",
-      "shadow-piloswine",
-      "shadow-mudkip"
-    ],
-    "releaseBlockers": [
-      "shadow-mudkip"
-    ]
+    "remediationRequired": [],
+    "releaseBlockers": []
   },
-  "releaseBlockedByApprovedShadowAudit": true,
+  "releaseBlockedByApprovedShadowAudit": false,
   "approvalPerformed": false,
   "publicationPerformed": false,
-  "validationHash": "db66be2e56916a8d71653b5dc91912606489b1b9c6268cf93fbe52ad86770b70"
+  "validationHash": "c43dedd1189eb2d2caff3211bc08cac989a8c9f6a2d772124635540647898b6f"
 }

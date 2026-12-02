@@ -65,18 +65,18 @@ test("limited moves remain conditional and Mega/PvP guards stay explicit", async
   assert.match(text["alolan-marowak"], /최적 IV 순위는 생성하지 않았/);
 });
 
-test("common Shadow guard blocks missing structured instructions and audits approved guides separately", async () => {
+test("common Shadow guard blocks missing instructions and revised approved guides pass", async () => {
   const missing = validateShadowGuideGuard({ movesets: { raid: { chargedMove: { name: "하이드로캐논", tags: ["event_limited"] } } } }, 1);
   assert.ok(missing.some((issue) => issue.code === "missing_shadow_training" && issue.critical));
   const audit = await auditApprovedShadowGuides();
   assert.deepEqual(audit.targets, ["shadow-cranidos", "shadow-tornadus-incarnate", "shadow-piloswine", "shadow-mudkip"]);
-  assert.ok(audit.remediationRequired.length >= 4);
-  assert.ok(audit.releaseBlockers.includes("shadow-mudkip"));
+  assert.deepEqual(audit.remediationRequired, []);
+  assert.deepEqual(audit.releaseBlockers, []);
 });
 
 test("candidate flag controls Batch 3 visibility without changing the approved 21 guides", { concurrency: false }, async () => {
   const approvedBytes = await readFile(path.join(root, "data/approved/app-guide-overlays.json"));
-  assert.equal(createHash("sha256").update(approvedBytes).digest("hex"), "d12581d560314069a849e671e5bcce95577d9e68b161c011789d720bae8e72f3");
+  assert.equal(createHash("sha256").update(approvedBytes).digest("hex"), "2390ca8e8b941fc7f51074aafdb841137f24d3b0a4c65c1b6c2784895a30ce1c");
   assert.equal((JSON.parse(approvedBytes.toString()) as unknown[]).length, 21);
   const oldFlag = process.env.NEXT_PUBLIC_ENABLE_CANDIDATE_GUIDES;
   const oldEnv = process.env.VERCEL_ENV;

@@ -59,5 +59,5 @@
 
 - Structural Complete: 5/5
 - Editorial Ready: 5/5
-- 기존 승인 Shadow 감사 출시 차단: shadow-mudkip
+- 기존 승인 Shadow 감사 출시 차단: 없음
 - 승인·게시: 미실행

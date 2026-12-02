@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { cp, mkdtemp, readFile, writeFile } from "node:fs/promises";
+import { cp, mkdtemp, readFile, unlink, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import test from "node:test";
@@ -15,6 +15,13 @@ const REASON = "Shadow 화풀이 및 진화 한정 스페셜 기술 선행 조�
 async function isolatedData() {
   const folder = await mkdtemp(path.join(tmpdir(), "pokoweek-shadow-hotfix-"));
   await cp(path.join(root, "data"), folder, { recursive: true });
+  const approvedPath = path.join(folder, "approved", "app-guide-overlays.json");
+  const current = JSON.parse(await readFile(approvedPath, "utf8"));
+  const history = JSON.parse(await readFile(path.join(folder, "history", "approved-shadow-guide-hotfix-v1-before.json"), "utf8"));
+  const previousById = new Map(history.overlays.map((item: any) => [item.id, item]));
+  const baseline = current.map((item: any) => previousById.get(item.id) ?? item);
+  await writeFile(approvedPath, `${JSON.stringify(baseline, null, 2)}\n`);
+  await unlink(path.join(folder, "manifests", "approved-shadow-guide-hotfix-v1.json")).catch(() => undefined);
   return folder;
 }
 

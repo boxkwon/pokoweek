@@ -1,37 +1,37 @@
 # 승인 Shadow Guide 감사 — 2026-12-02
 
-- 승인 Overlay SHA-256: `d12581d560314069a849e671e5bcce95577d9e68b161c011789d720bae8e72f3`
+- 승인 Overlay SHA-256: `2390ca8e8b941fc7f51074aafdb841137f24d3b0a4c65c1b6c2784895a30ce1c`
 - 감사 대상: 4종
-- 보완 필요: 4종
-- 출시 차단: 1종
+- 보완 필요: 0종
+- 출시 차단: 0종
 
 ## shadow-cranidos
 
 - 기존 승인 데이터 발견: 예
 - 한정 스페셜 기술 포함: 아니요
 - 중대한 출시 차단: 아니요
-- 문제: missing_shadow_training — 구조화된 Shadow 육성 조건이 없습니다.
+- 문제: 없음
 
 ## shadow-tornadus-incarnate
 
 - 기존 승인 데이터 발견: 예
 - 한정 스페셜 기술 포함: 아니요
 - 중대한 출시 차단: 아니요
-- 문제: missing_shadow_training — 구조화된 Shadow 육성 조건이 없습니다.
+- 문제: 없음
 
 ## shadow-piloswine
 
 - 기존 승인 데이터 발견: 예
 - 한정 스페셜 기술 포함: 아니요
 - 중대한 출시 차단: 아니요
-- 문제: missing_shadow_training — 구조화된 Shadow 육성 조건이 없습니다.
+- 문제: 없음
 
 ## shadow-mudkip
 
 - 기존 승인 데이터 발견: 예
 - 한정 스페셜 기술 포함: 예
-- 중대한 출시 차단: 예
-- 문제: missing_shadow_training — 구조화된 Shadow 육성 조건이 없습니다.
+- 중대한 출시 차단: 아니요
+- 문제: 없음
 
 ## 판정
 

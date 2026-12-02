@@ -3879,7 +3879,7 @@
       "verdictLabel": "진화할 좋은 개체만 보관",
       "presentationMode": "training-first",
       "reason": "두개도스 상태로 강화하지 않고 진화 목적을 먼저 확정",
-      "summary": "그림자 두개도스는 즉시 강화 대상이 아닙니다. 좋은 개체를 보관하고, 두개도스로 진화한 뒤 기술과 실전 역할을 확인한 다음 자원을 쓰세요.",
+      "summary": "그림자 두개도스는 즉시 강화하지 말고 좋은 개체를 보관하세요. 화풀이를 스톤샤워로 바꿀 계획이라면 지정 이벤트의 제거 가능 여부를 확인하고, 램펄드로 진화한 뒤 떨어뜨리기·스톤샤워를 확인해 강화합니다.",
       "useCases": {
         "raid": {
           "rating": null,
@@ -3891,35 +3891,52 @@
         }
       },
       "movesets": {
-        "special": {
+        "raid": {
+          "fastMove": {
+            "name": "떨어뜨리기",
+            "tags": [
+              "fast_tm"
+            ]
+          },
+          "chargedMove": {
+            "name": "스톤샤워",
+            "tags": [
+              "charged_tm"
+            ]
+          },
           "conditions": [
-            "두개도스 상태의 현재 기술은 진화 후 기술이 아닙니다.",
-            "진화 후 실제 기술 목록을 확인하고 기술머신을 사용하세요."
+            "램펄드 진화 후 바위 역할 조합입니다.",
+            "화풀이를 스톤샤워로 바꾸려면 지정 이벤트의 제거 가능 여부를 확인하세요.",
+            "화풀이 제거는 진화 자체의 필수 조건이 아니며 기술 해방으로 대신할 수 없습니다."
           ],
-          "reason": "진화 전에 특정 기술을 추천하면 잘못된 투자가 될 수 있어 기술 설정을 진화 후로 미룹니다."
+          "reason": "진화 후 바위 기술을 확인한 뒤 투자합니다."
         }
       },
       "investment": {
         "order": [
           {
-            "id": "keep",
-            "label": "좋은 그림자 개체 보관"
+            "id": "shadow-1",
+            "label": "좋은 개체 보관"
           },
           {
-            "id": "compare",
-            "label": "일반형·그림자 목적 비교"
+            "id": "shadow-2",
+            "label": "화풀이 보유 여부 확인"
           },
           {
-            "id": "evolve",
-            "label": "육성할 개체만 진화"
+            "id": "shadow-3",
+            "label": "스페셜 기술 변경이 필요하면 제거 이벤트 확인"
           },
           {
-            "id": "moves",
-            "label": "진화 후 기술 확인"
+            "id": "shadow-4",
+            "label": "램펄드로 진화"
           },
           {
-            "id": "power",
-            "label": "실전 역할 확인 후 강화"
+            "id": "shadow-5",
+            "label": "떨어뜨리기·스톤샤워 확인"
+          },
+          {
+            "id": "shadow-6",
+            "label": "진화 후 강화 판단"
           }
         ],
         "powerUp": "hold",
@@ -3934,7 +3951,7 @@
         "powerUp": "진화 전 두개도스에는 강화하지 마세요.",
         "stardust": "진화·기술·실전 역할을 확정한 후에만 사용하세요.",
         "candy": "진화에 쓸 사탕을 먼저 보관하세요.",
-        "secondMove": "레이드 단일 역할에는 우선순위가 낮습니다.",
+        "secondMove": "레이드 단일 역할에는 후순위이며 화풀이 제거의 대체 수단이 아닙니다.",
         "xlCandy": "진화 후 Lv.40 사용성을 확인하기 전에는 쓰지 마세요."
       },
       "progression": {
@@ -4022,9 +4039,9 @@
         "ivAdvice": "ready"
       },
       "recommendations": [
-        "진화 전 강화 금지",
-        "좋은 개체 보관 후 진화 목적 확정",
-        "진화 후 기술과 사용성을 확인한 뒤 투자"
+        "좋은 개체 보관",
+        "필요한 경우 화풀이 제거 이벤트 확인",
+        "램펄드 진화·기술 확인 후 강화"
       ],
       "source": {
         "name": "PoGo API · Cranidos data",
@@ -4038,7 +4055,49 @@
       ],
       "category": "shadow",
       "categoryLabel": "그림자 1성",
-      "rating": null
+      "rating": null,
+      "shadowTraining": {
+        "frustration": {
+          "checkRequired": true,
+          "removalAvailability": "event_only_check_current",
+          "currentAvailability": "unverified",
+          "secondMoveIsNotReplacement": true
+        },
+        "limitedChargedMove": {
+          "targetMove": null,
+          "requiresFrustrationRemovedBeforeEvolution": false
+        },
+        "evolutionBranches": [
+          {
+            "target": "램펄드",
+            "candyRequired": 50,
+            "itemRequired": null,
+            "role": "바위 레이드",
+            "targetMoves": [
+              "떨어뜨리기",
+              "스톤샤워"
+            ],
+            "checkCpBeforeEvolution": false
+          }
+        ],
+        "investmentSequence": [
+          "좋은 개체 보관",
+          "화풀이 보유 여부 확인",
+          "스페셜 기술 변경이 필요하면 제거 이벤트 확인",
+          "램펄드로 진화",
+          "떨어뜨리기·스톤샤워 확인",
+          "진화 후 강화 판단"
+        ]
+      }
+    },
+    "revision": {
+      "revisionId": "shadow-guide-hotfix-v1",
+      "revisedAt": "2026-12-02T02:10:42.000Z",
+      "revisedBy": "boxkwon",
+      "reason": "Shadow 화풀이 및 진화 한정 스페셜 기술 선행 조건 보완",
+      "validationHash": "e98d78f6b12a6e1142721c540bee0463972d55ccdc54e57c1f8cd7c53935ed31",
+      "previousOverlayHash": "58b88d6f653ba6f292a5c402f5c9977635ced70a41b37355a0db2dd4a9819815",
+      "previousGuideHash": "e0fe78a6e8f8a28a1cebc19ee5c850bdf7117d91844cb434268d402ab3439aa3"
     }
   },
   {
@@ -4059,7 +4118,7 @@
       "verdictLabel": "비행 전력이 필요할 때만 육성",
       "presentationMode": "training-first",
       "reason": "그림자 비용과 기존 비행 전력을 비교",
-      "summary": "에어슬래시·폭풍을 확인하고, 기존 비행 공격수가 부족할 때만 Lv.30부터 시험하세요. 정화 여부는 자동으로 결정하지 마세요.",
+      "summary": "그림자 토네로스 화신폼과 다른 폼을 구분하세요. 기존 비행 전력이 부족할 때만 검토하고, 폭풍을 사용하려면 화풀이 보유 여부와 지정 이벤트의 제거 가능 여부를 확인한 뒤 Lv.30부터 시험합니다.",
       "useCases": {
         "raid": {
           "rating": null,
@@ -4085,7 +4144,9 @@
             ]
           },
           "conditions": [
-            "화신폼의 현재 일반 기술 목록에서 확인한 비행 조합입니다."
+            "화신폼의 현재 일반 기술 목록에서 확인한 비행 조합입니다.",
+            "폭풍을 설정하려면 지정 이벤트에서 화풀이를 제거할 수 있는지 확인하세요.",
+            "기술 해방은 화풀이 제거를 대신하지 않으며 진화나 폼 변경 조건은 없습니다."
           ],
           "reason": "비행 타입 역할을 일치시킵니다."
         }
@@ -4093,28 +4154,28 @@
       "investment": {
         "order": [
           {
-            "id": "choose",
-            "label": "화신폼·그림자 개체 확인"
+            "id": "shadow-1",
+            "label": "그림자 화신폼 확인"
           },
           {
-            "id": "compare",
+            "id": "shadow-2",
             "label": "기존 비행 전력과 비교"
           },
           {
-            "id": "moves",
+            "id": "shadow-3",
+            "label": "화풀이 보유 여부 확인"
+          },
+          {
+            "id": "shadow-4",
+            "label": "제거 가능 이벤트에 화풀이 제거"
+          },
+          {
+            "id": "shadow-5",
             "label": "에어슬래시·폭풍 설정"
           },
           {
-            "id": "30",
-            "label": "Lv.30에서 사용성 확인"
-          },
-          {
-            "id": "40",
-            "label": "반복 사용 시 Lv.40"
-          },
-          {
-            "id": "50",
-            "label": "XL은 장기 주력일 때만"
+            "id": "shadow-6",
+            "label": "Lv.30부터 강화 판단"
           }
         ],
         "powerUp": "conditional",
@@ -4129,7 +4190,7 @@
         "powerUp": "기존 비행 전력이 부족할 때만 Lv.30부터 시험하세요.",
         "stardust": "그림자 비용을 게임에서 확인한 한 마리에만 쓰세요.",
         "candy": "전설 사탕과 이상한사탕 투자는 다른 전설과 비교하세요.",
-        "secondMove": "레이드 단일 역할에는 필수가 아닙니다.",
+        "secondMove": "레이드 단일 역할에는 필수가 아니며 화풀이 제거의 대체 수단이 아닙니다.",
         "xlCandy": "절대 순위 근거가 없으므로 Lv.40 후 장기 주력일 때만 검토하세요."
       },
       "progression": {
@@ -4212,8 +4273,8 @@
       },
       "recommendations": [
         "화신폼 ID 확인",
-        "Lv.30에서 사용 빈도 확인",
-        "정화나 XL은 자동 권장하지 않기"
+        "화풀이 제거 가능 이벤트 확인",
+        "에어슬래시·폭풍 확인 후 Lv.30 시험"
       ],
       "source": {
         "name": "PoGo API · Incarnate Tornadus data",
@@ -4228,7 +4289,37 @@
       ],
       "category": "shadow",
       "categoryLabel": "그림자 5성",
-      "rating": null
+      "rating": null,
+      "shadowTraining": {
+        "frustration": {
+          "checkRequired": true,
+          "removalAvailability": "event_only_check_current",
+          "currentAvailability": "unverified",
+          "secondMoveIsNotReplacement": true
+        },
+        "limitedChargedMove": {
+          "targetMove": null,
+          "requiresFrustrationRemovedBeforeEvolution": false
+        },
+        "evolutionBranches": [],
+        "investmentSequence": [
+          "그림자 화신폼 확인",
+          "기존 비행 전력과 비교",
+          "화풀이 보유 여부 확인",
+          "제거 가능 이벤트에 화풀이 제거",
+          "에어슬래시·폭풍 설정",
+          "Lv.30부터 강화 판단"
+        ]
+      }
+    },
+    "revision": {
+      "revisionId": "shadow-guide-hotfix-v1",
+      "revisedAt": "2026-12-02T02:10:42.000Z",
+      "revisedBy": "boxkwon",
+      "reason": "Shadow 화풀이 및 진화 한정 스페셜 기술 선행 조건 보완",
+      "validationHash": "e98d78f6b12a6e1142721c540bee0463972d55ccdc54e57c1f8cd7c53935ed31",
+      "previousOverlayHash": "af159d295acf5940043e85abc329070c28c968775bfd37a85bcb1853cc8fd0b4",
+      "previousGuideHash": "b263e68473a28452c37def80b3fded79319596beb75f94a0c69b82c6834108b7"
     }
   },
   {
@@ -5192,7 +5283,7 @@
       "verdictLabel": "맘모꾸리로 쓸 개체만 보관",
       "presentationMode": "training-first",
       "reason": "진화 전 강화보다 진화 후 역할·기술을 먼저 확정",
-      "summary": "메꾸리 상태에서는 강화를 보류하고, 맘모꾸리로 진화한 후 눈싸라기·눈사태 또는 진흙뿌리기·10만마력 역할을 정하세요. 정화는 자동 권장하지 않습니다.",
+      "summary": "메꾸리 상태에서는 강화를 보류하세요. 사탕 100개와 신오의돌 1개를 준비하고 얼음 또는 땅 역할을 정한 뒤, 화풀이를 목표 스페셜 기술로 바꿔야 한다면 지정 이벤트의 제거 가능 여부를 확인하고 맘모꾸리로 진화합니다.",
       "useCases": {
         "raid": {
           "rating": null,
@@ -5222,41 +5313,56 @@
             ]
           },
           "conditions": [
-            "맘모꾸리 진화 후 얼음 역할을 선택할 때의 조합입니다.",
-            "땅 역할은 진흙뿌리기·10만마력을 진화 후 확인하세요."
+            "맘모꾸리 진화 후 얼음 역할 조합입니다.",
+            "화풀이를 눈사태로 바꾸려면 지정 이벤트의 제거 가능 여부를 확인하세요."
           ],
-          "reason": "진화 후 얼음·땅 중 하나를 선택합니다."
+          "reason": "얼음 역할을 선택한 경우의 조합입니다."
+        },
+        "special": {
+          "fastMove": {
+            "name": "진흙뿌리기",
+            "tags": [
+              "fast_tm"
+            ]
+          },
+          "chargedMove": {
+            "name": "10만마력",
+            "tags": [
+              "charged_tm"
+            ]
+          },
+          "conditions": [
+            "맘모꾸리 진화 후 땅 역할 조합입니다.",
+            "화풀이 제거는 진화 자체의 필수 조건이 아니며 기술 해방으로 대신할 수 없습니다."
+          ],
+          "reason": "땅 역할을 선택한 경우의 조합입니다."
         }
       },
       "investment": {
         "order": [
           {
-            "id": "keep",
-            "label": "진화할 Shadow 개체 보관"
+            "id": "shadow-1",
+            "label": "좋은 개체 보관"
           },
           {
-            "id": "role",
-            "label": "맘모꾸리 역할 선택"
+            "id": "shadow-2",
+            "label": "얼음·땅 역할 선택"
           },
           {
-            "id": "move",
-            "label": "진화·한정 기술 조건 확인"
+            "id": "shadow-3",
+            "label": "화풀이와 목표 스페셜 기술 확인"
           },
           {
-            "id": "evolve",
-            "label": "확정한 개체만 진화"
+            "id": "shadow-4",
+            "label": "사탕 100개와 신오의돌 1개 준비"
           },
           {
-            "id": "30",
-            "label": "진화 후 Lv.30에서 사용성 확인"
+            "id": "shadow-5",
+            "label": "맘모꾸리로 진화"
           },
           {
-            "id": "40",
-            "label": "반복 사용 시 Lv.40"
-          },
-          {
-            "id": "xl",
-            "label": "장기 주력일 때만 XL"
+            "id": "shadow-6",
+            "label": "진화 후 기술·강화 판단"
           }
         ],
         "powerUp": "hold",
@@ -5271,7 +5377,7 @@
         "powerUp": "진화 전 강화를 보류하고 진화 후 Lv.30에서 사용성을 확인하세요.",
         "stardust": "Shadow 보정 비용을 게임 내에서 확인한 한 마리에만 쓰세요.",
         "candy": "진화에 필요한 사탕을 먼저 보존하세요.",
-        "secondMove": "PvP를 실제 사용할 때만 해방을 검토하세요.",
+        "secondMove": "PvP 등 실제 두 기술 사용 목적이 있을 때만 검토하며 화풀이 제거를 대신하지 않습니다.",
         "xlCandy": "진화 후 Lv.40 사용 빈도를 확인하기 전에는 쓰지 마세요."
       },
       "progression": {
@@ -5362,9 +5468,9 @@
         "ivAdvice": "ready"
       },
       "recommendations": [
-        "진화 전 강화 보류",
-        "진화 후 맘모꾸리 기술 확인",
-        "Lv.30에서 사용성을 확인한 후만 추가 투자"
+        "얼음·땅 역할 선택",
+        "사탕 100개·신오의돌 1개 확인",
+        "화풀이와 목표 기술 확인 후 진화"
       ],
       "source": {
         "name": "PoGo API · Piloswine/Mamoswine data",
@@ -5380,7 +5486,51 @@
       ],
       "category": "shadow",
       "categoryLabel": "그림자 3성",
-      "rating": null
+      "rating": null,
+      "shadowTraining": {
+        "frustration": {
+          "checkRequired": true,
+          "removalAvailability": "event_only_check_current",
+          "currentAvailability": "unverified",
+          "secondMoveIsNotReplacement": true
+        },
+        "limitedChargedMove": {
+          "targetMove": null,
+          "requiresFrustrationRemovedBeforeEvolution": false
+        },
+        "evolutionBranches": [
+          {
+            "target": "맘모꾸리",
+            "candyRequired": 100,
+            "itemRequired": "신오의돌 1개",
+            "role": "얼음 또는 땅 레이드",
+            "targetMoves": [
+              "눈싸라기",
+              "눈사태",
+              "진흙뿌리기",
+              "10만마력"
+            ],
+            "checkCpBeforeEvolution": false
+          }
+        ],
+        "investmentSequence": [
+          "좋은 개체 보관",
+          "얼음·땅 역할 선택",
+          "화풀이와 목표 스페셜 기술 확인",
+          "사탕 100개와 신오의돌 1개 준비",
+          "맘모꾸리로 진화",
+          "진화 후 기술·강화 판단"
+        ]
+      }
+    },
+    "revision": {
+      "revisionId": "shadow-guide-hotfix-v1",
+      "revisedAt": "2026-12-02T02:10:42.000Z",
+      "revisedBy": "boxkwon",
+      "reason": "Shadow 화풀이 및 진화 한정 스페셜 기술 선행 조건 보완",
+      "validationHash": "e98d78f6b12a6e1142721c540bee0463972d55ccdc54e57c1f8cd7c53935ed31",
+      "previousOverlayHash": "db2777bca9ef6cd544f2c1574203c733e681a197dc71d5c81fb8911dd07d8474",
+      "previousGuideHash": "7edd23224b088db1f6fe0921e146baa9d9c26137b8c11520c5cedcbb8520be2c"
     }
   },
   {
@@ -5401,7 +5551,7 @@
       "verdictLabel": "대짱이로 쓸 개체만 보관",
       "presentationMode": "training-first",
       "reason": "진화 전 강화보다 진화 후 역할·기술을 먼저 확정",
-      "summary": "물짱이 상태에서 강화하지 말고 대짱이 진화 목표를 먼저 정하세요. 하이드로캐논은 과거 진화 한정 기술이므로 현재 습득 가능 여부를 확인한 후 진화·투자하세요.",
+      "summary": "좋은 그림자 물짱이를 보관하고 화풀이부터 확인하세요. 이벤트 진화로 하이드로캐논을 얻으려면 지정 이벤트에서 화풀이를 먼저 제거하고, 하이드로캐논 습득 기간에 대짱이까지 진화한 뒤 기술을 확인해야 합니다.",
       "useCases": {
         "raid": {
           "rating": null,
@@ -5432,41 +5582,38 @@
             ]
           },
           "conditions": [
-            "하이드로캐논은 과거 커뮤니티 데이 진화 한정 기술입니다.",
-            "현재 대단한 기술머신스페셜 사용 가능 여부는 게임에서 확인하세요."
+            "하이드로캐논은 과거 커뮤니티 데이 진화 한정 스페셜 기술입니다.",
+            "이벤트 진화로 얻으려면 진화 전에 지정 이벤트에서 화풀이를 제거해야 합니다.",
+            "현재 화풀이 제거 이벤트·하이드로캐논 진화 기간·대단한 기술머신스페셜 가능 여부를 각각 게임에서 확인하세요."
           ],
-          "reason": "대짱이 진화 후 물 역할을 위한 조합이며 습득 조건 확인이 먼저입니다."
+          "reason": "화풀이 제거와 하이드로캐논 진화 습득 조건을 확인한 뒤 대짱이로 진화합니다."
         }
       },
       "investment": {
         "order": [
           {
-            "id": "keep",
-            "label": "진화할 Shadow 개체 보관"
+            "id": "shadow-1",
+            "label": "좋은 개체 보관"
           },
           {
-            "id": "role",
-            "label": "대짱이 역할 선택"
+            "id": "shadow-2",
+            "label": "화풀이 보유 여부 확인"
           },
           {
-            "id": "move",
-            "label": "진화·한정 기술 조건 확인"
+            "id": "shadow-3",
+            "label": "지정 이벤트의 화풀이 제거 가능 여부 확인"
           },
           {
-            "id": "evolve",
-            "label": "확정한 개체만 진화"
+            "id": "shadow-4",
+            "label": "하이드로캐논 진화 습득 이벤트 조건 확인"
           },
           {
-            "id": "30",
-            "label": "진화 후 Lv.30에서 사용성 확인"
+            "id": "shadow-5",
+            "label": "대짱이까지 진화하고 기술 확인"
           },
           {
-            "id": "40",
-            "label": "반복 사용 시 Lv.40"
-          },
-          {
-            "id": "xl",
-            "label": "장기 주력일 때만 XL"
+            "id": "shadow-6",
+            "label": "진화 후 강화 판단"
           }
         ],
         "powerUp": "hold",
@@ -5481,7 +5628,7 @@
         "powerUp": "진화 전 강화를 보류하고 진화 후 Lv.30에서 사용성을 확인하세요.",
         "stardust": "Shadow 보정 비용을 게임 내에서 확인한 한 마리에만 쓰세요.",
         "candy": "진화에 필요한 사탕을 먼저 보존하세요.",
-        "secondMove": "PvP를 실제 사용할 때만 해방을 검토하세요.",
+        "secondMove": "기술 해방은 화풀이 제거를 대신하지 않습니다. PvP 투입이 확정된 경우에만 별도로 검토하세요.",
         "xlCandy": "진화 후 Lv.40 사용 빈도를 확인하기 전에는 쓰지 마세요."
       },
       "progression": {
@@ -5563,9 +5710,9 @@
         "ivAdvice": "ready"
       },
       "recommendations": [
-        "진화 전 강화 보류",
-        "진화 후 대짱이 기술 확인",
-        "Lv.30에서 사용성을 확인한 후만 추가 투자"
+        "화풀이와 제거 가능 이벤트 확인",
+        "하이드로캐논 진화 습득 기간 확인",
+        "대짱이 진화·기술 확인 후 강화"
       ],
       "source": {
         "name": "Pokémon GO · Mudkip Community Day Classic",
@@ -5580,7 +5727,49 @@
       ],
       "category": "shadow",
       "categoryLabel": "그림자 1성",
-      "rating": null
+      "rating": null,
+      "shadowTraining": {
+        "frustration": {
+          "checkRequired": true,
+          "removalAvailability": "event_only_check_current",
+          "currentAvailability": "unverified",
+          "secondMoveIsNotReplacement": true
+        },
+        "limitedChargedMove": {
+          "targetMove": "하이드로캐논",
+          "requiresFrustrationRemovedBeforeEvolution": true
+        },
+        "evolutionBranches": [
+          {
+            "target": "대짱이",
+            "candyRequired": 125,
+            "itemRequired": null,
+            "role": "물·땅 레이드 또는 PvP",
+            "targetMoves": [
+              "머드숏",
+              "하이드로캐논"
+            ],
+            "checkCpBeforeEvolution": true
+          }
+        ],
+        "investmentSequence": [
+          "좋은 개체 보관",
+          "화풀이 보유 여부 확인",
+          "지정 이벤트의 화풀이 제거 가능 여부 확인",
+          "하이드로캐논 진화 습득 이벤트 조건 확인",
+          "대짱이까지 진화하고 기술 확인",
+          "진화 후 강화 판단"
+        ]
+      }
+    },
+    "revision": {
+      "revisionId": "shadow-guide-hotfix-v1",
+      "revisedAt": "2026-12-02T02:10:42.000Z",
+      "revisedBy": "boxkwon",
+      "reason": "Shadow 화풀이 및 진화 한정 스페셜 기술 선행 조건 보완",
+      "validationHash": "e98d78f6b12a6e1142721c540bee0463972d55ccdc54e57c1f8cd7c53935ed31",
+      "previousOverlayHash": "9f1816131713c3f3a2bd0d04a4a931ce41a4d621fc342302dd4849493dfd0272",
+      "previousGuideHash": "fafaf008494fda9674fe709c9695c21e25c31b812ef79b91cb5d832eee7a9eb5"
     }
   }
 ]
