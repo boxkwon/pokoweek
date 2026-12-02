@@ -15,7 +15,9 @@ import {
   getEventStartDateKey,
   getEventsByCategory,
   getEventsByDate,
+  getGuidesForWeek,
   getGuideSelectionForEvent,
+  getPokemonEventsForWeek,
   getWeekByStartDate,
   resolveWeekEventAction,
 } from "../../app/_data/queries";
@@ -24,7 +26,7 @@ import { hasRealPokemonArtwork } from "../../app/_lib/pokemon-artwork";
 const TARGET_WEEKS = ["2026-11-30", "2026-12-07", "2026-12-14"] as const;
 
 test("three audited December weeks contain recovered canonical schedule data", () => {
-  assert.deepEqual(TARGET_WEEKS.map((week) => getWeekByStartDate(week).events.length), [15, 16, 17]);
+  assert.deepEqual(TARGET_WEEKS.map((week) => getWeekByStartDate(week).events.length), [15, 17, 17]);
 
   const expectedByDate: Record<string, readonly string[]> = {
     "2026-12-02": ["tropical-paradise-one-star-2026", "december-regidrago-five-star-2026", "december-mega-slowbro-2026", "regidrago-raid-hour-2026-12-02"],
@@ -74,6 +76,48 @@ test("unannounced Champions daily assignments stay out of raid cards", () => {
   assert.equal(notice.raidTier, undefined);
   assert.equal(notice.pokemon.length, 0);
   assert.match(notice.reason, /일별 보스는 공식 발표 후 등록/);
+});
+
+test("the December 9 Raid Hour is scheduled without inventing a boss", () => {
+  const week = getWeekByStartDate("2026-12-07");
+  const event = getEventsByDate(week.events, "2026-12-09").find((entry) => entry.id === "unannounced-raid-hour-2026-12-09");
+  assert(event);
+  assert.equal(event.featuredHour, "18:00 ~ 19:00");
+  assert.equal(event.raidTier, 5);
+  assert.equal(event.pokemon.length, 0);
+  assert.equal(event.guidePokemonIds.length, 0);
+  assert.match(event.title, /등장 보스 미공개/);
+});
+
+test("Community Day keeps extended appearances separate from core hours", () => {
+  const week = getWeekByStartDate("2026-12-07");
+  for (const date of ["2026-12-12", "2026-12-13"]) {
+    const event = getEventsByDate(week.events, date).find((entry) => entry.id === `december-community-day-${date}`);
+    assert(event);
+    assert.equal(event.startAt, `${date}T09:00:00+09:00`);
+    assert.equal(event.endAt, `${date}T21:00:00+09:00`);
+    assert.equal(event.featuredHour, "14:00 ~ 17:00");
+    assert.match(event.reason, /09:00~21:00 확장 등장/);
+  }
+});
+
+test("Guide and Pokemon detail schedules exclude events that ended before the selected date", () => {
+  const firstWeek = getWeekByStartDate("2026-11-30");
+  const decemberFirst = new Set(getGuidesForWeek(firstWeek, "2026-12-01").map((guide) => guide.id));
+  assert(decemberFirst.has("mega-metagross"));
+  assert(decemberFirst.has("deoxys-normal"));
+
+  const decemberSecond = new Set(getGuidesForWeek(firstWeek, "2026-12-02").map((guide) => guide.id));
+  assert.equal(decemberSecond.has("mega-metagross"), false);
+  assert.equal(decemberSecond.has("deoxys-normal"), false);
+  assert.equal(decemberSecond.has("mega-houndoom"), false);
+  assert.equal(getPokemonEventsForWeek(firstWeek, "mega-metagross", "2026-12-02").length, 0);
+  assert(getPokemonEventsForWeek(firstWeek, "mega-metagross", "2026-12-01").length > 0);
+
+  for (const [weekStart, date] of [["2026-12-07", "2026-12-07"], ["2026-12-14", "2026-12-14"]] as const) {
+    const guides = getGuidesForWeek(getWeekByStartDate(weekStart), date);
+    assert(guides.every((guide) => getPokemonEventsForWeek(getWeekByStartDate(weekStart), guide.id, date).length > 0));
+  }
 });
 
 test("KST start, end, same-day, and split-window boundaries remain exact", () => {

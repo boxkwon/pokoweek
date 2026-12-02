@@ -86,6 +86,10 @@ export function getEventsByWeek(week: WeekGuide) {
   return [...week.events].sort((a, b) => (a.startAt ?? a.date).localeCompare(b.startAt ?? b.date));
 }
 
+export function getEventsByWeekFromDate(week: WeekGuide, dateKey: string) {
+  return getEventsByWeek(week).filter((event) => getEventEndDateKey(event) >= dateKey);
+}
+
 export function getEventsByDate(events: readonly WeekEvent[], dateKey: string) {
   return events.filter((event) => {
     if (event.scheduleType !== "range") return event.date === dateKey;
@@ -341,18 +345,20 @@ export function getPokemonGuideMissingFields(guide: (typeof pokemonGuides)[numbe
   return missing;
 }
 
-export function getGuidesForWeek(week: WeekGuide) {
+export function getGuidesForWeek(week: WeekGuide, dateKey?: string) {
+  const events = dateKey ? getEventsByWeekFromDate(week, dateKey) : week.events;
   const ids = new Set([
-    ...week.priorities.map((item) => item.pokemon.id),
-    ...week.events.flatMap((event) => event.guidePokemonIds),
+    ...(dateKey ? [] : week.priorities.map((item) => item.pokemon.id)),
+    ...events.flatMap((event) => event.guidePokemonIds),
   ]);
   return pokemonGuides.filter((guide) => ids.has(guide.id));
 }
 
-export function getRecommendedGuides(week: WeekGuide, limit = 4) {
+export function getRecommendedGuides(week: WeekGuide, limit = 4, dateKey?: string) {
+  const availableIds = dateKey ? new Set(getGuidesForWeek(week, dateKey).map((guide) => guide.id)) : undefined;
   return week.priorities
     .map((priority) => ({ priority, guide: getPokemonGuide(priority.pokemon.id) }))
-    .filter((item): item is { priority: WeekGuide["priorities"][number]; guide: NonNullable<ReturnType<typeof getPokemonGuide>> } => Boolean(item.guide))
+    .filter((item): item is { priority: WeekGuide["priorities"][number]; guide: NonNullable<ReturnType<typeof getPokemonGuide>> } => Boolean(item.guide) && (!availableIds || availableIds.has(item.guide!.id)))
     .slice(0, limit);
 }
 
@@ -360,8 +366,9 @@ export function getGuidesByCategory(guides: ReturnType<typeof getGuidesForWeek>,
   return category === "all" ? guides : guides.filter((guide) => guide.category === category);
 }
 
-export function getPokemonEventsForWeek(week: WeekGuide, pokemonId: string) {
-  const matches = getEventsByWeek(week).filter((event) =>
+export function getPokemonEventsForWeek(week: WeekGuide, pokemonId: string, dateKey?: string) {
+  const events = dateKey ? getEventsByWeekFromDate(week, dateKey) : getEventsByWeek(week);
+  const matches = events.filter((event) =>
     event.guidePokemonIds.includes(pokemonId)
     || event.relatedPokemonIds?.includes(pokemonId)
     || event.pokemon.some((item) => item.id === pokemonId));

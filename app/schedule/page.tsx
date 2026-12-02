@@ -98,7 +98,7 @@ function ScheduleRaidEventRow({ event, dateKey, isToday }: { event: WeekEvent; d
           ? <p className="range-continuation-time">{formatRangeEventPeriod(event, dateKey, true)}</p>
           : event.scheduleType === "range"
             ? <p className="range-event-time">{formatRangeEventPeriod(event, dateKey)}</p>
-            : <EventTime className="schedule-event-times" availabilityTime={event.availabilityTime} featuredHour={event.featuredHour} featuredLabel={event.category === "legendary" ? "레이드아워" : "집중 시간"} />}
+            : <EventTime className="schedule-event-times" availabilityTime={event.availabilityTime} featuredHour={event.featuredHour} featuredLabel={event.category === "legendary" ? "레이드아워" : event.category === "max" ? "맥스배틀 시간" : "집중 시간"} />}
         {!continuation && (event.rating
           ? <div className="schedule-rating"><RatingStars value={event.rating} /><strong>{event.reason}</strong></div>
           : <p className="schedule-rotation-note">{event.reason}</p>)}
@@ -114,7 +114,7 @@ function ScheduleEventRow({ event, dateKey, isToday }: { event: WeekEvent; dateK
   const showArtworkTrio = event.pokemon.length >= 3 && hasUsableArtwork(event);
   const artworkClass = event.pokemon.length === 2 ? "has-art-pair" : showArtworkTrio ? "has-art-trio" : event.pokemon.length >= 3 ? "has-art-group" : "has-single-art";
 
-  if (typeof event.raidTier !== "undefined") {
+  if ((typeof event.raidTier !== "undefined" && event.pokemon.length > 0) || event.category === "max") {
     return <ScheduleRaidEventRow event={event} dateKey={dateKey} isToday={isToday} />;
   }
 
@@ -135,7 +135,7 @@ function ScheduleEventRow({ event, dateKey, isToday }: { event: WeekEvent; dateK
       <h3>{event.title}</h3>
       {event.scheduleType === "range"
         ? <p className="range-event-time">{formatRangeEventPeriod(event, dateKey)}</p>
-        : <EventTime className="schedule-event-times" availabilityTime={event.availabilityTime} featuredHour={event.featuredHour} featuredLabel={event.category === "legendary" ? "레이드아워" : event.category === "max" ? "맥스배틀 시간" : "집중 시간"} />}
+        : <EventTime className="schedule-event-times" availabilityTime={event.availabilityTime} featuredHour={event.featuredHour} featuredLabel={event.category === "legendary" ? "레이드아워" : event.category === "community" ? "핵심 이벤트" : "집중 시간"} />}
       {event.rating ? <div className="schedule-rating"><RatingStars value={event.rating} /><strong>{event.reason}</strong></div> : <p className="schedule-rotation-note">{event.reason}</p>}
       {event.pokemon.length > 1 ? <ul className="schedule-pokemon-list">{event.pokemon.map((item) => <li key={item.id}>{item.name}</li>)}</ul> : null}
     </div>
@@ -143,7 +143,7 @@ function ScheduleEventRow({ event, dateKey, isToday }: { event: WeekEvent; dateK
     {event.pokemon.length === 2 ? <div className="schedule-event-art-pair" aria-label={event.pokemon.map((item) => item.name).join(", ")}>{event.pokemon.map((item) => <PokemonArtwork image={item.image} alt="" size="sm" key={item.id} />)}</div> : null}
     {showArtworkTrio ? <div className="schedule-event-art-trio" aria-label={event.pokemon.slice(0, 3).map((item) => item.name).join(", ")}>{event.pokemon.slice(0, 3).map((item) => <PokemonArtwork image={item.image} alt="" size="sm" key={item.id} />)}</div> : null}
     {event.pokemon.length >= 3 && !showArtworkTrio ? <span className="schedule-event-art-count" aria-label={`${event.pokemon.length}마리의 포켓몬`}>+{event.pokemon.length}</span> : null}
-    {action.href
+    {typeof event.raidTier !== "undefined" && event.pokemon.length === 0 ? null : action.href
       ? <PrimaryCTA className="schedule-row-cta" href={action.href}>{action.label}</PrimaryCTA>
       : <p className="schedule-guide-unavailable">{action.label}</p>}
   </article>;

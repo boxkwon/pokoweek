@@ -29,6 +29,22 @@ async function expectTitles(page, titles) {
   for (const title of titles) assert.match(text, new RegExp(title));
 }
 
+async function expectMaxArtwork(page, date, title, srcPattern) {
+  await openSchedule(page, date, "max");
+  const card = page.locator(".schedule-raid-row", { hasText: title }).first();
+  assert.equal(await card.count(), 1, `${date}: missing ${title}`);
+  const image = card.locator(".schedule-raid-artworks img").first();
+  assert.equal(await image.count(), 1, `${date}: ${title} image element missing`);
+  assert.match(await image.getAttribute("src"), srcPattern);
+  await page.waitForFunction((targetTitle) => {
+    const cards = [...document.querySelectorAll(".schedule-raid-row")];
+    const target = cards.find((node) => node.textContent?.includes(targetTitle));
+    const artwork = target?.querySelector(".schedule-raid-artworks img");
+    return artwork instanceof HTMLImageElement && artwork.complete && artwork.naturalWidth > 0;
+  }, title);
+  assert.equal(await image.getAttribute("alt"), title);
+}
+
 try {
   const requiredDates = [
     { date: "2026-12-02", titles: ["레지드래고", "메가야도란", "알로라 디그다", "해무기"] },
@@ -57,6 +73,10 @@ try {
     assert.equal(await inteleon.count(), 1);
     assert.match(await inteleon.innerText(), /14:00\s*~\s*12\/05 17:00|14:00\s*~\s*17:00/);
     assert.equal(await inteleon.locator(".schedule-date-cue", { hasText: "시간 한정" }).count(), 1);
+
+    await expectMaxArtwork(page, "2026-12-05", "다이맥스 프리지오", /pokeapi-615-cryogonal\.png/);
+    await expectMaxArtwork(page, "2026-12-12", "다이맥스 모노두", /pokeapi-633-deino\.png/);
+    await expectMaxArtwork(page, "2026-12-19", "다이맥스 이브이", /pokeapi-133-eevee\.png/);
 
     await openSchedule(page, "2026-12-19", "special");
     await expectTitles(page, ["클론 피카츄", "클론 이상해꽃", "아머드 뮤츠"]);
@@ -88,6 +108,43 @@ try {
   await openSchedule(page, "2026-12-13", "event");
   await expectTitles(page, ["Pokémon Champions", "메테노 샤워", "커뮤니티 데이 DAY 2"]);
   assert.match(await page.locator(".schedule-list-section").innerText(), /일별 배치 미공개/);
+
+  for (const date of ["2026-12-12", "2026-12-13"]) {
+    await openSchedule(page, date, "event");
+    const card = page.locator(".schedule-event-row", { hasText: `커뮤니티 데이 DAY ${date.endsWith("12") ? "1" : "2"}` });
+    assert.equal(await card.count(), 1);
+    const copy = await card.innerText();
+    assert.match(copy, /09:00\s*~\s*12\/1[23] 21:00|09:00\s*~\s*21:00/);
+    assert.match(copy, /핵심 이벤트/);
+    assert.match(copy, /14:00\s*~\s*17:00/);
+  }
+
+  await openSchedule(page, "2026-12-09", "tier5");
+  const raidHour = page.locator(".schedule-event-row", { hasText: "레이드아워 · 등장 보스 미공개" });
+  assert.equal(await raidHour.count(), 1);
+  assert.match(await raidHour.innerText(), /18:00\s*~\s*19:00/);
+  assert.equal(await raidHour.locator("img").count(), 0);
+  assert.equal(await raidHour.locator("a, button, [role='button']").count(), 0);
+
+  await page.goto(`${baseUrl}/guide?date=2026-12-01`, { waitUntil: "domcontentloaded" });
+  await page.locator(".guide-list-section").waitFor();
+  assert.match(await page.locator(".guide-list-section").innerText(), /메가메타그로스/);
+  await page.goto(`${baseUrl}/guide?date=2026-12-02`, { waitUntil: "domcontentloaded" });
+  await page.locator(".guide-list-section").waitFor();
+  const decemberSecondGuide = await page.locator("main").innerText();
+  assert.doesNotMatch(decemberSecondGuide, /메가메타그로스|테오키스|메가헬가/);
+  assert.match(decemberSecondGuide, /확정된 공략이 없어요/);
+  for (const date of ["2026-12-07", "2026-12-14"]) {
+    await page.goto(`${baseUrl}/guide?date=${date}`, { waitUntil: "domcontentloaded" });
+    await page.locator(".guide-list-section").waitFor();
+    assert.doesNotMatch(await page.locator("main").innerText(), /메가메타그로스|테오키스|메가헬가/);
+  }
+
+  await page.goto(`${baseUrl}/pokemon/mega-metagross?date=2026-12-02`, { waitUntil: "domcontentloaded" });
+  const weekBoard = page.locator(".pokemon-week-board");
+  await weekBoard.waitFor();
+  await page.waitForFunction(() => document.querySelector(".pokemon-week-board")?.textContent?.includes("등장 일정이 없어요"));
+  assert.doesNotMatch(await weekBoard.innerText(), /11\/25|12\/01|테오키스/);
   await page.close();
 
   console.log("December schedule browser E2E passed for 375/390/430px and all required boundary dates.");

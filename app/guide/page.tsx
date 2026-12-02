@@ -51,18 +51,18 @@ export default async function GuideIndexPage({ searchParams }: { searchParams: S
   const eventSelections = event ? getGuideSelectionForEvent(event) : undefined;
   const weeklyGuides = eventSelections
     ? eventSelections.flatMap((item) => item.guide ? [item.guide] : [])
-    : getGuidesForWeek(week);
+    : getGuidesForWeek(week, selectedDate);
   const guides = getGuidesByCategory(weeklyGuides, category as GuideCategory | "all");
   const guideIds = new Set(guides.map((guide) => guide.id));
   const guideEntries = eventSelections
     ? eventSelections.filter((item) => category === "all" ? true : Boolean(item.guide && guideIds.has(item.guide.id)))
     : guides.map((guide) => ({ guide, pokemon: undefined }));
-  const recommended = getRecommendedGuides(week);
+  const recommended = getRecommendedGuides(week, 4, selectedDate);
 
   return <main className="fresh-screen boss-screen guide-screen">
     <AppHeader subtitle={APP_SUBTITLE} />
 
-    <section className="home-board guide-recommended-board">
+    {recommended.length > 0 ? <section className="home-board guide-recommended-board">
       <SectionHeader icon={<StarOutlineIcon />} title="이번 주 추천 공략" />
       <div className="guide-recommended-list">
         {recommended.map(({ priority, guide }) => <PokemonGuideLink href={withScheduleNavigationContext(withDateContext(`/pokemon/${guide.id}`, selectedDate), scheduleContext)} key={guide.id}>
@@ -72,7 +72,7 @@ export default async function GuideIndexPage({ searchParams }: { searchParams: S
           <ChevronIcon />
         </PokemonGuideLink>)}
       </div>
-    </section>
+    </section> : null}
 
     <nav className="schedule-filters guide-filters" aria-label="공략 카테고리">
       {filters.map((filter) => <ContextLink aria-current={category === filter.key ? "page" : undefined} className={category === filter.key ? "selected" : ""} href={guideHref(filter.key, event?.id, scheduleContext)} key={filter.key}>
