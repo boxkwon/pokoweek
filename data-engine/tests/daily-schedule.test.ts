@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import test from "node:test";
 import { getEventsByCategory, getEventsByDate, getEventsByWeek, getRegisteredEventDetailHref, getWeekByStartDate, isTimeLimitedEvent, resolveWeekEventAction } from "../../app/_data/queries";
-import { getWeekStartForDate, moveDateToWeek, resolveSelectedScheduleDate } from "../../app/_lib/daily-schedule";
+import { getWeekStartForDate, moveDateToWeek, resolveScheduleDateContext, resolveSelectedScheduleDate } from "../../app/_lib/daily-schedule";
 
 test("valid date is the schedule source of truth and determines its week", () => {
   const selected = resolveSelectedScheduleDate({
@@ -18,6 +18,28 @@ test("valid date is the schedule source of truth and determines its week", () =>
 test("week navigation preserves the selected weekday", () => {
   assert.equal(moveDateToWeek("2026-11-18", "2026-11-16", "2026-11-09"), "2026-11-11");
   assert.equal(moveDateToWeek("2026-11-24", "2026-11-23", "2026-11-16"), "2026-11-17");
+});
+
+test("effective schedule date prefers URL date, then valid week context, then KST today", () => {
+  const now = new Date("2026-12-02T15:01:00Z");
+  const today = { date: "2026-12-03", week: "2026-11-30" };
+  assert.deepEqual(resolveScheduleDateContext({}, now), today);
+  assert.deepEqual(resolveScheduleDateContext({ date: "2026-12-03" }, now), today);
+  assert.deepEqual(resolveScheduleDateContext({ date: "2026-02-30", week: "bad" }, now), today);
+  assert.deepEqual(resolveScheduleDateContext({ week: "2026-11-30" }, now), today);
+  assert.deepEqual(resolveScheduleDateContext({ date: "bad", week: "2026-11-09" }, now), { date: "2026-11-09", week: "2026-11-09" });
+  assert.deepEqual(resolveScheduleDateContext({ date: ["2026-12-01", "2026-12-03"], week: "2026-11-09" }, now), { date: "2026-12-01", week: "2026-11-30" });
+});
+
+test("one date resolver advances at KST midnight, Sunday to Monday, and month end", () => {
+  for (const [utcDay, beforeDate, afterDate, beforeWeek, afterWeek] of [
+    ["2026-12-01", "2026-12-01", "2026-12-02", "2026-11-30", "2026-11-30"],
+    ["2026-12-06", "2026-12-06", "2026-12-07", "2026-11-30", "2026-12-07"],
+    ["2026-11-30", "2026-11-30", "2026-12-01", "2026-11-30", "2026-11-30"],
+  ]) {
+    assert.deepEqual(resolveScheduleDateContext({}, new Date(`${utcDay}T14:59:59Z`)), { date: beforeDate, week: beforeWeek });
+    assert.deepEqual(resolveScheduleDateContext({}, new Date(`${utcDay}T15:00:00Z`)), { date: afterDate, week: afterWeek });
+  }
 });
 
 test("daily schedule returns only events active on the selected date", () => {

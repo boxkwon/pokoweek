@@ -20,7 +20,6 @@ import {
   getEventsByCategory,
   getEventsByDate,
   getEventsByWeek,
-  getSeoulDateKey,
   hasEventsForCategory,
   isTimeLimitedEvent,
   isRangeContinuation,
@@ -31,7 +30,7 @@ import {
 } from "../_data/queries";
 import { getAppNow, isDateKey, isValidDateOverride } from "../_lib/time";
 import { withDateContext } from "../_lib/internal-url";
-import { getWeekStartForDate, moveDateToWeek, resolveSelectedScheduleDate } from "../_lib/daily-schedule";
+import { moveDateToWeek, resolveScheduleDateContext } from "../_lib/daily-schedule";
 import { hasRealPokemonArtwork } from "../_lib/pokemon-artwork";
 import { normalizeScheduleFilter } from "../_lib/schedule-preferences";
 
@@ -154,10 +153,8 @@ export default async function SchedulePage({ searchParams }: { searchParams: Sea
   const requestedDate = firstValue(query.date);
   const dateOverride = isValidDateOverride(requestedDate) ? requestedDate : undefined;
   const now = getAppNow(dateOverride);
-  const todayDate = getSeoulDateKey(now);
   const requestedWeek = firstValue(query.week);
-  const selectedDate = resolveSelectedScheduleDate({ requestedDate, requestedWeek, todayDate });
-  const selectedWeekStart = getWeekStartForDate(selectedDate);
+  const { date: selectedDate, week: selectedWeekStart } = resolveScheduleDateContext(query, now);
   const week = getWeekByStartDate(selectedWeekStart);
   const currentWeek = getCurrentWeek(now);
   const requestedCategory = firstValue(query.category);

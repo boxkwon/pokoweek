@@ -1,7 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
 import { AppHeader } from "../_components/app-header";
 import { BottomNavigation } from "../_components/bottom-nav";
 import { CategoryBadge, CountdownBadge, RatingStars, SectionHeader } from "../_components/design-system";
@@ -12,7 +9,7 @@ import { PreparationActionChecklist, PreparationProgress } from "../_components/
 import { ContextLink } from "../_components/context-link";
 import { APP_SUBTITLE } from "../_config/app";
 import {
-  getCurrentWeek,
+  getWeekByStartDate,
   getDaysUntil,
   getEventById,
   getNextImportantEvent,
@@ -20,20 +17,14 @@ import {
   getUpcomingPreparationEvent,
   resolveWeekEventAction,
 } from "../_data/queries";
-import { getAppNow, isValidDateOverride } from "../_lib/time";
+import { resolveScheduleDateContext } from "../_lib/daily-schedule";
+import { getDateAtSeoulNoon } from "../_lib/time";
 
-export default function PreparePage() {
-  const [now, setNow] = useState(() => getAppNow());
-  useEffect(() => {
-    const requestedDate = new URLSearchParams(window.location.search).get("date") ?? undefined;
-    const override = isValidDateOverride(requestedDate) ? requestedDate : undefined;
-    setNow(getAppNow(override));
-    const timer = window.setInterval(() => setNow(getAppNow(override)), 60_000);
-    return () => window.clearInterval(timer);
-  }, []);
-
-  const week = useMemo(() => getCurrentWeek(now), [now]);
-  const scheduleEvent = useMemo(() => getUpcomingPreparationEvent(week, now), [week, now]);
+export default async function PreparePage({ searchParams }: PageProps<"/prepare">) {
+  const context = resolveScheduleDateContext(await searchParams);
+  const now = getDateAtSeoulNoon(context.date);
+  const week = getWeekByStartDate(context.week);
+  const scheduleEvent = getUpcomingPreparationEvent(week, now);
   const plan = getPreparationPlan(scheduleEvent?.preparationPlanId);
   const event = plan ? getEventById(plan.eventId) : undefined;
   const nextEvent = scheduleEvent ? getNextImportantEvent(week, scheduleEvent) : undefined;
@@ -41,7 +32,7 @@ export default function PreparePage() {
   if (!scheduleEvent || !plan || !event) return <main className="fresh-screen boss-screen prepare-screen">
     <AppHeader subtitle={APP_SUBTITLE} />
     <section className="prepare-empty"><BagIcon /><h1>준비할 중요 이벤트가 없어요</h1><p>확정된 이벤트가 생기면 준비 목록을 알려드릴게요.</p></section>
-    <BottomNavigation active="prep" />
+    <BottomNavigation active="prep" effectiveDate={context.date} />
   </main>;
 
   const storageKey = `pokoweek:${week.id}:preparations`;
@@ -116,6 +107,6 @@ export default function PreparePage() {
       </PokemonGuideLink> : <article className="guide-index-unavailable"><div><b>{nextEvent.title}</b><span>{nextAction.label}</span></div></article>}
     </section> : null}
 
-    <BottomNavigation active="prep" />
+    <BottomNavigation active="prep" effectiveDate={context.date} />
   </main>;
 }

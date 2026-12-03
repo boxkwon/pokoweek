@@ -1,24 +1,14 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
-import { getCurrentWeek, getPokemonEventsForWeek, getSeoulDateKey, resolveWeekEventAction } from "../_data/queries";
-import { getRouteDateContextFromSearch } from "../_lib/internal-url";
-import { getAppNow, getDateAtSeoulNoon } from "../_lib/time";
+import { getWeekByStartDate, getPokemonEventsForWeek, resolveWeekEventAction } from "../_data/queries";
+import { getWeekStartForDate } from "../_lib/daily-schedule";
 import { CategoryBadge, SectionHeader } from "./design-system";
 import { CalendarIcon, ChevronIcon } from "./icons";
 import { ContextLink } from "./context-link";
 
-export function PokemonWeekSchedule({ pokemonId }: { pokemonId: string }) {
-  const [now, setNow] = useState(() => getAppNow());
-
-  useEffect(() => {
-    const dateContext = getRouteDateContextFromSearch(window.location.search);
-    setNow(dateContext ? getDateAtSeoulNoon(dateContext) : getAppNow());
-  }, []);
-
-  const week = useMemo(() => getCurrentWeek(now), [now]);
-  const selectedDate = useMemo(() => getSeoulDateKey(now), [now]);
-  const events = useMemo(() => getPokemonEventsForWeek(week, pokemonId, selectedDate), [pokemonId, selectedDate, week]);
+export function PokemonWeekSchedule({ pokemonId, selectedDate }: { pokemonId: string; selectedDate: string }) {
+  const week = getWeekByStartDate(getWeekStartForDate(selectedDate));
+  const events = getPokemonEventsForWeek(week, pokemonId, selectedDate);
 
   return <section className="decision-guide-board pokemon-week-board">
     <SectionHeader icon={<CalendarIcon />} title="이번 주" />

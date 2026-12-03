@@ -263,7 +263,7 @@ export function GuideIvAdvice({ guide }: { guide: PokemonGuide }) {
   </section>;
 }
 
-export function PokemonGuideDetail({ guide }: { guide: PokemonGuide }) {
+export function PokemonGuideDetail({ guide, scheduleDate }: { guide: PokemonGuide; scheduleDate: string }) {
   const defaultLeague = guide.pvpLeagueTargets?.[0]?.league ?? "great";
   const [selectedLeague, setSelectedLeague] = useState<"great" | "ultra" | "master">(defaultLeague);
   const [ownershipId, setOwnershipId] = useState<string>();
@@ -309,7 +309,7 @@ export function PokemonGuideDetail({ guide }: { guide: PokemonGuide }) {
     <PokemonWeaknessSection guide={contextualGuide} />
     {contextualGuide.dataStatus.counters === "ready" ? <PokemonCounterSection guide={contextualGuide} /> : null}
     <GuideIvAdvice guide={contextualGuide} />
-    <PokemonWeekSchedule pokemonId={contextualGuide.id} />
+    <PokemonWeekSchedule pokemonId={contextualGuide.id} selectedDate={scheduleDate} />
     <PokemonRecommendationSection guide={contextualGuide} showSummary={false} />
   </>;
   const actionSection = contextualGuide.actionGuide ? <PokemonActionGuide
@@ -382,6 +382,6 @@ export function PokemonGuideDetail({ guide }: { guide: PokemonGuide }) {
       {commonClosingSections}
     </>}
 
-    <BottomNavigation active="guide" />
+    <BottomNavigation active="guide" effectiveDate={scheduleDate} />
   </main>;
 }

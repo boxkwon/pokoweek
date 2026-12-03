@@ -8,13 +8,15 @@ import { isScheduleWeek, normalizeScheduleFilter, SCHEDULE_CATEGORY_KEY, SCHEDUL
 import { BagIcon, CalendarIcon, SwordsIcon } from "./icons";
 import { ContextLink } from "./context-link";
 
-export function BottomNavigation({ active }: { active: "schedule" | "guide" | "prep" }) {
+type BottomNavigationProps = { active: "schedule" | "guide" | "prep"; effectiveDate?: string };
+
+export function BottomNavigation({ active, effectiveDate }: BottomNavigationProps) {
   return <Suspense fallback={<BottomNavigationShell active={active} />}>
-    <BottomNavigationContent active={active} />
+    <BottomNavigationContent active={active} effectiveDate={effectiveDate} />
   </Suspense>;
 }
 
-function BottomNavigationContent({ active }: { active: "schedule" | "guide" | "prep" }) {
+function BottomNavigationContent({ active, effectiveDate }: BottomNavigationProps) {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const search = searchParams.size ? `?${searchParams.toString()}` : "";
@@ -30,13 +32,13 @@ function BottomNavigationContent({ active }: { active: "schedule" | "guide" | "p
   }, []);
 
   const context = useMemo<ScheduleNavigationContext>(() => {
-    const date = routeContext.date;
+    const date = routeContext.date ?? effectiveDate;
     return {
       week: date ? getWeekStartForDate(date) : routeContext.week ?? storedContext.week,
       date,
       category: normalizeScheduleFilter(routeContext.category) ?? storedContext.category ?? "all",
     };
-  }, [routeContext.category, routeContext.date, routeContext.week, storedContext.category, storedContext.week]);
+  }, [effectiveDate, routeContext.category, routeContext.date, routeContext.week, storedContext.category, storedContext.week]);
 
   const items = [
     { key: "schedule", href: withScheduleNavigationContext("/schedule", context), label: "일정", icon: <CalendarIcon /> },
